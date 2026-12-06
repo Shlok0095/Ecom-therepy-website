@@ -2,256 +2,360 @@
 @tailwind components;
 @tailwind utilities;
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
+/*
+ * Design tokens as CSS variables (mirrors tailwind.config.ts) for places that can't use utility classes:
+ * inline styles, third-party component themes. Change a value in both files together.
+ */
 :root {
-  --void: #07080c;
-  --pearl: #e8eaed;
-  --accent-rgb: 148, 163, 184;
+  --midnight: #101522;
+  --graphite: #151720;
+  --charcoal: #1c202b;
+  --slate: #252b39;
+  --violet: #7658e8;
+  --violet-hover: #8a70f0;
+  --violet-soft: #a18bff;
+  --violet-rgb: 118, 88, 232;
+  --cyan: #43d9e8;
+  --fg: #f5f5fa;
+  --fg-muted: #a6adbd;
+  --fg-dim: #7c8497;
+  --line: #2a3041;
+  color-scheme: dark;
 }
 
 html {
-  background-color: var(--void);
-  color: var(--pearl);
-  scroll-behavior: smooth;
+  background-color: var(--graphite);
+  color: var(--fg);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  position: relative;
   min-height: 100vh;
-}
-
-/* Ambient layer — neutral grey depth */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 1;
-  background:
-    radial-gradient(ellipse 130% 70% at 92% -8%, rgba(255, 255, 255, 0.045), transparent 54%),
-    radial-gradient(ellipse 55% 45% at 0% 108%, rgba(100, 116, 139, 0.08), transparent 50%),
-    radial-gradient(ellipse 50% 40% at 48% 42%, rgba(255, 255, 255, 0.018), transparent 62%);
-}
-
-.grain-global::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.4;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.055'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
+  overflow-x: hidden;
 }
 
 ::selection {
-  background: rgba(var(--accent-rgb), 0.35);
-  color: var(--void);
+  background: rgba(var(--violet-rgb), 0.45);
+  color: #fff;
 }
 
-* {
-  cursor: none !important;
+:focus-visible {
+  outline: 2px solid var(--violet-soft);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    cursor: auto !important;
-  }
-}
-
-#cursor-dot {
-  width: 5px;
-  height: 5px;
-  background: rgba(var(--accent-rgb), 0.95);
-  border-radius: 50%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 9999;
-  mix-blend-mode: plus-lighter;
-  will-change: transform;
-  transition:
-    width 0.25s ease,
-    height 0.25s ease,
-    background 0.25s ease;
-}
-
-#cursor-ring {
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgba(var(--accent-rgb), 0.35);
-  border-radius: 50%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 9998;
-  transition:
-    width 0.35s ease,
-    height 0.35s ease,
-    opacity 0.35s ease,
-    border-color 0.35s ease;
-  will-change: transform;
-}
-
-#cursor-dot.hovering {
-  width: 9px;
-  height: 9px;
-  background: rgba(var(--accent-rgb), 1);
-}
-
-#cursor-ring.hovering {
-  width: 52px;
-  height: 52px;
-  opacity: 0.55;
-  border-color: rgba(var(--accent-rgb), 0.55);
+/* SpecularButton's own ring is its text colour at 55% - unreadable for white text on the light hero. Each
+   button look supplies --sb-focus (a colour that contrasts with what it sits on). The doubled class raises
+   specificity above the component's baked-in outline-color utility, which the build emits after this file's
+   rules - so the override can't depend on source order. Radius stays the button's own. */
+.specular-btn.specular-btn:focus-visible {
+  outline-color: var(--sb-focus, var(--violet-soft));
+  border-radius: var(--sb-radius);
 }
 
 ::-webkit-scrollbar {
-  width: 3px;
+  width: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: var(--void);
+  background: var(--graphite);
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(var(--accent-rgb), 0.35);
+  background: #343b4f;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4a536c;
 }
 
-.img-bw {
-  filter: grayscale(100%) contrast(1.06) brightness(0.94);
-  transition: filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.img-bw:hover {
-  filter: grayscale(55%) contrast(1.04) brightness(0.98);
-}
-
-.img-grain {
+/*
+ * Photography treatment: a restrained violet duotone on the dark surface. The photo is greyscaled and
+ * *screened* onto the charcoal frame, so its blacks become the card colour (never a harsh black block) and
+ * only its highlights stay bright; a soft violet wash laid on top with `mix-blend-mode: color` then replaces
+ * the hue, so every stock image lands in the site palette. Put .duo-frame on the wrapper and .img-duo on
+ * the <Image>.
+ */
+.duo-frame {
   position: relative;
+  isolation: isolate;
+  background-color: var(--charcoal);
 }
-
-.img-grain::after {
+.duo-frame::after {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
-  pointer-events: none;
   z-index: 1;
-  mix-blend-mode: overlay;
+  pointer-events: none;
+  background: linear-gradient(135deg, #a18bff 0%, #6c54d9 50%, #3a4a9e 100%);
+  mix-blend-mode: color;
+  opacity: 0.55;
+}
+.img-duo {
+  filter: grayscale(1) contrast(1.1) brightness(0.85);
+  mix-blend-mode: screen;
 }
 
-.divider {
-  width: 100%;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.1);
+/* Interior-page header: a dark aurora (violet bloom top-left, faint cyan top-right) on midnight → graphite. */
+.page-aurora {
+  background:
+    radial-gradient(ellipse 58% 90% at 6% -12%, rgba(118, 88, 232, 0.3) 0%, rgba(118, 88, 232, 0) 72%),
+    radial-gradient(ellipse 40% 70% at 100% 0%, rgba(67, 217, 232, 0.1) 0%, rgba(67, 217, 232, 0) 72%),
+    linear-gradient(180deg, #101522 0%, #151720 100%);
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+/* ------------------------------------------------------------------ */
+/* Home hero illustration — transform/opacity-only motion               */
+/* ------------------------------------------------------------------ */
+
+/* Paused (off-screen / hidden tab) by useAmbientPause. */
+.hero-ambient[data-paused='true'],
+.hero-ambient[data-paused='true'] * {
+  animation-play-state: paused !important;
 }
 
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-delay-1 {
-  transition-delay: 0.1s;
-}
-
-.reveal-delay-2 {
-  transition-delay: 0.2s;
-}
-
-.reveal-delay-3 {
-  transition-delay: 0.3s;
-}
-
-.reveal-delay-4 {
-  transition-delay: 0.4s;
-}
-
-@keyframes marquee-scroll {
+@keyframes hero-card-in {
   from {
-    transform: translateX(0);
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.95);
   }
   to {
-    transform: translateX(-50%);
+    opacity: 1;
+    transform: none;
   }
 }
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 36s linear infinite;
+.hero-card-in {
+  animation: hero-card-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) var(--in-delay, 0s) both;
 }
 
-.marquee-track:hover {
-  animation-play-state: paused;
+@keyframes hero-card-float {
+  from {
+    transform: translate3d(0, 0, 0) rotate(calc(var(--fr) * -1));
+  }
+  to {
+    transform: translate3d(0, var(--fy), 0) rotate(var(--fr));
+  }
+}
+.hero-card-float {
+  animation: hero-card-float var(--dur) cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--delay) infinite alternate;
+  will-change: transform;
 }
 
-@keyframes float-up {
+@keyframes hero-laptop-float {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-0.3deg);
+  }
+  to {
+    transform: translate3d(0, -12px, 0) rotate(0.3deg);
+  }
+}
+.hero-laptop-float {
+  animation: hero-laptop-float 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+@keyframes hero-laptop-tilt {
+  from {
+    transform: rotateX(-22deg) rotateY(23deg);
+  }
+  to {
+    transform: rotateX(-21deg) rotateY(26deg);
+  }
+}
+.hero-laptop-scene {
+  transform: rotateX(-22deg) rotateY(23deg);
+  animation: hero-laptop-tilt 11s ease-in-out infinite alternate;
+}
+
+@keyframes hero-laptop-shadow {
+  from {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(0.9, 0.84);
+    opacity: 0.6;
+  }
+}
+.hero-laptop-shadow {
+  animation: hero-laptop-shadow 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+
+@keyframes hero-glow {
+  from {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+.hero-laptop-glow {
+  animation: hero-glow 7s ease-in-out infinite alternate;
+}
+
+@keyframes hero-glare {
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translateX(-7%);
+    opacity: 0.8;
   }
   50% {
-    transform: translateY(-10px);
-  }
-}
-
-.animate-float-up {
-  animation: float-up 7s ease-in-out infinite;
-}
-
-@keyframes blink-cursor {
-  0%,
-  50% {
+    transform: translateX(7%);
     opacity: 1;
   }
-  51%,
+}
+.hero-screen-glare {
+  animation: hero-glare 9s ease-in-out infinite;
+}
+
+@keyframes hero-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
   100% {
     opacity: 0;
   }
 }
+.hero-caret {
+  animation: hero-caret 1.1s steps(1) infinite;
+}
 
-.animate-blink-cursor {
-  animation: blink-cursor 1s step-end infinite;
+@keyframes hero-sway {
+  from {
+    transform: rotate(calc(var(--sway-deg) * -1));
+  }
+  to {
+    transform: rotate(var(--sway-deg));
+  }
+}
+.hero-orbit-sway {
+  animation: hero-sway var(--sway-dur) ease-in-out infinite alternate;
+}
+
+@keyframes hero-particle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(var(--dx), var(--dy), 0);
+    opacity: 1;
+  }
+}
+.hero-particle {
+  animation: hero-particle var(--dur) ease-in-out var(--delay) infinite;
+}
+
+@keyframes hero-drift-1 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 1.4%, 0) scale(1.035);
+  }
+}
+@keyframes hero-drift-2 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(-2.2%, -1.2%, 0) scale(1);
+  }
+}
+@keyframes hero-drift-3 {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(1.8%, -1.6%, 0) rotate(0.5deg);
+  }
+}
+.hero-drift-1 {
+  animation: hero-drift-1 46s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero-drift-2 {
+  animation: hero-drift-2 62s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.hero-drift-3 {
+  animation: hero-drift-3 54s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes hero-wave {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.hero-wave {
+  animation: hero-wave var(--dur, 40s) linear infinite;
+  animation-direction: var(--dir, normal);
+  will-change: transform;
+}
+
+@keyframes hero-twinkle {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+.hero-twinkle {
+  animation: hero-twinkle 6s ease-in-out infinite alternate;
+}
+
+/* Home "Services" showcase: the laptop's gentle float and its contact shadow. */
+@keyframes showcase-float {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-0.25deg);
+  }
+  to {
+    transform: translate3d(0, -10px, 0) rotate(0.25deg);
+  }
+}
+.showcase-float {
+  animation: showcase-float 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+@keyframes showcase-shadow {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(0.92, 0.86);
+    opacity: 0.6;
+  }
+}
+.showcase-shadow {
+  animation: showcase-shadow 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate;
+}
+.showcase-float[data-paused='true'],
+.showcase-shadow[data-paused='true'] {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-
-  .marquee-track {
+  .hero-ambient,
+  .hero-ambient * {
     animation: none !important;
   }
-
-  .animate-float-up {
-    animation: none !important;
-  }
-
-  .reveal,
-  .reveal.visible {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .showcase-float,
+  .showcase-shadow {
+    animation: none;
   }
 }

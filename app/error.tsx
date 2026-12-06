@@ -2,7 +2,10 @@
 
 import { useEffect } from 'react'
 
-import Button from '@/components/ui/Button'
+import { Button } from '@/components/ui/Button'
+import Card from '@/components/ui/Card'
+import Container from '@/components/ui/Container'
+import SectionLabel from '@/components/ui/SectionLabel'
 
 type ErrorPageProps = {
   error: Error & { digest?: string }
@@ -15,22 +18,24 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   }, [error])
 
   return (
-    <section className="mx-auto flex min-h-[70vh] w-full max-w-5xl flex-col items-center justify-center px-8 py-16">
-      <div className="w-full space-y-5 border border-black-border bg-black-surface p-8">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-white-muted">Something went wrong</p>
-        <h1 className="font-serif text-fluid-h2 text-white-pure">We hit an unexpected error</h1>
-        <p className="max-w-2xl font-sans text-white-muted">
-          Please retry the page. If the issue continues, contact us and we will help immediately.
-        </p>
-        <div className="flex flex-wrap gap-5 pt-2">
-          <Button variant="ghost" onClick={reset}>
-            Try again
-          </Button>
-          <Button variant="secondary" href="/contact">
-            Contact support →
-          </Button>
-        </div>
-      </div>
+    <section className="relative flex min-h-[100svh] items-center bg-graphite py-32">
+      <Container className="max-w-3xl">
+        <Card className="p-8 md:p-12">
+          <SectionLabel>Something went wrong</SectionLabel>
+          <h1 className="mt-4 text-fluid-h1 text-fg">We hit an unexpected error.</h1>
+          <p className="mt-4 max-w-xl text-fluid-lead text-fg-muted">
+            Please retry the page. If it keeps happening, contact us and we will help straight away.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button variant="primary" size="lg" onClick={reset}>
+              Try again
+            </Button>
+            <Button variant="secondary" size="lg" href="/contact">
+              Contact us
+            </Button>
+          </div>
+        </Card>
+      </Container>
     </section>
   )
 }

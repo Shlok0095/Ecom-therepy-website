@@ -1,6 +1,8 @@
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Button from '@/components/ui/Button'
-import SectionLabel from '@/components/ui/SectionLabel'
+
+import { Button } from '@/components/ui/Button'
+import PageHero from '@/components/ui/PageHero'
 
 const projectTypesSlugs = [
   'saas-platforms',
@@ -13,6 +15,8 @@ const projectTypesSlugs = [
 
 type PageProps = { params: { slug: string } }
 
+export const metadata: Metadata = { title: 'Case studies coming soon' }
+
 export function generateStaticParams() {
   return projectTypesSlugs.map((slug) => ({ slug }))
 }
@@ -21,26 +25,20 @@ export default function WorkSlugPage({ params }: PageProps) {
   if (!projectTypesSlugs.includes(params.slug)) notFound()
 
   return (
-    <article className="pb-24">
-      <section className="border-b border-black-border px-8 py-32">
-        <SectionLabel>Our Work</SectionLabel>
-        <h1 className="mt-4 font-serif text-fluid-h2 text-white-pure">
-          Case studies coming soon.
-        </h1>
-        <p className="mt-6 max-w-xl font-sans leading-relaxed text-white-muted">
-          We are currently working on documenting our project work. In the meantime, you can reach out
-          directly. We are happy to discuss what we can build and review our approach on a discovery
-          call.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <Button variant="primary" href="/contact">
-            Start a Conversation
-          </Button>
-          <Button variant="ghost" href="/work">
-            ← Back to What We Build
-          </Button>
-        </div>
-      </section>
-    </article>
+    <PageHero
+      label="Work"
+      title="Case studies coming soon"
+      description="We are documenting our project work. In the meantime, get in touch and we will walk you through our approach."
+      className="min-h-[80vh]"
+    >
+      <div className="flex flex-wrap gap-4">
+        <Button href="/contact" variant="primary" size="lg">
+          Start a conversation
+        </Button>
+        <Button href="/work" variant="secondary" size="lg">
+          ← Back to what we build
+        </Button>
+      </div>
+    </PageHero>
   )
 }

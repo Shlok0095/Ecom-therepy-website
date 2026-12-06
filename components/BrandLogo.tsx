@@ -7,39 +7,21 @@ type BrandLogoProps = {
   link?: boolean
 }
 
-/** Typographic wordmark: two-tone serif lockup (Instrument Serif). */
+/** Typographic wordmark in Poppins: "Ecom" in cool white, "Therapy" in soft violet. */
 export default function BrandLogo({ size = 'header', link = true }: BrandLogoProps) {
-  const sizeClass =
-    size === 'header' ? 'text-[1.35rem] leading-none md:text-[1.55rem]' : 'text-xl leading-none md:text-[1.45rem]'
+  const sizeClass = size === 'header' ? 'text-xl leading-none' : 'text-2xl leading-none'
 
   const mark = (
-    <span
-      className={cn(
-        'inline-flex select-none items-baseline gap-[0.22em] font-serif font-normal tracking-tight antialiased',
-        sizeClass
-      )}
-    >
-      <span className="text-pearl">Ecom</span>
-      <span
-        className={cn(
-          'text-accent-muted/95',
-          link && 'transition-colors duration-300 group-hover:text-mist'
-        )}
-      >
-        Therapy
-      </span>
+    <span className={cn('inline-flex select-none items-baseline gap-[0.22em] font-semibold tracking-tight', sizeClass)}>
+      <span className="text-fg">Ecom</span>
+      <span className="text-violet-soft">Therapy</span>
     </span>
   )
 
-  const ringFocus =
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/35 focus-visible:ring-offset-2 focus-visible:ring-offset-void'
-
-  if (!link) {
-    return <div className="flex shrink-0 flex-col">{mark}</div>
-  }
+  if (!link) return <div className="flex shrink-0 flex-col">{mark}</div>
 
   return (
-    <Link href="/" className={cn('group inline-flex shrink-0 flex-col items-start', ringFocus)} data-hover>
+    <Link href="/" className="inline-flex shrink-0 flex-col items-start" aria-label="Ecom Therapy — home">
       {mark}
     </Link>
   )

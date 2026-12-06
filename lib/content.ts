@@ -17,7 +17,7 @@ export const services: ServiceItem[] = [
     title: 'Web Development',
     short: 'Fast, accessible websites and web apps built to production standards.',
     description:
-      'Full-stack web development using React, Next.js, TypeScript and Node.js. From marketing sites to complex data-driven platforms — pixel-perfect, performant and scalable. Every project is built with Core Web Vitals in mind and shipped with automated accessibility checks.',
+      'Full-stack builds with React, Next.js, TypeScript and Node.js, from marketing sites to data-driven platforms. Designed for Core Web Vitals and shipped with automated accessibility checks.',
     tags: ['React', 'Next.js', 'TypeScript', 'Node.js'],
     // VS Code editor with React/JS syntax highlighting
     image: 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?auto=format&fit=crop&w=1400&q=85',
@@ -40,7 +40,7 @@ export const services: ServiceItem[] = [
     title: 'Web Applications & SaaS',
     short: 'Multi-tenant SaaS, dashboards and internal tools that teams actually use.',
     description:
-      'End-to-end SaaS product engineering — auth, billing, role-based access, real-time features, and admin dashboards. We take your product from a Figma file to a live, scalable application with onboarding flows and subscription management built in from day one.',
+      'End-to-end SaaS engineering: authentication, billing, role-based access, real-time features and admin dashboards, taken from a Figma file to a live, scalable product.',
     tags: ['SaaS', 'Dashboards', 'PostgreSQL', 'REST/GraphQL'],
     // App UI dashboard on laptop — dark interface
     image: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1400&q=85',
@@ -63,7 +63,7 @@ export const services: ServiceItem[] = [
     title: 'Custom Software Development',
     short: 'Bespoke software built around your exact business logic.',
     description:
-      'Enterprise software, workflow automation, integrations and API platforms. We map your processes into clean, maintainable code — on time and on budget. Whether you are replacing a legacy system or building something net-new, we deliver documented, testable software your team can own.',
+      'Enterprise software, workflow automation, integrations and API platforms, delivered as documented, testable code your team can own.',
     tags: ['Python', 'Go', 'Microservices', 'API'],
     // Green cascading code (terminal / Matrix-style)
     image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1400&q=85',
@@ -84,9 +84,9 @@ export const services: ServiceItem[] = [
     slug: 'devops-cloud',
     number: '04',
     title: 'DevOps & Cloud Infrastructure',
-    short: 'Infrastructure that ships fast, scales without drama, and never wakes you up at 3 AM.',
+    short: 'Cloud infrastructure that ships fast and scales reliably.',
     description:
-      'AWS and GCP environments built to production standards from the start — containerised workloads, auto-scaling, observability and zero-downtime deployments via CI/CD. We use infrastructure-as-code (Terraform) so your entire environment is version-controlled and reproducible.',
+      'Production-grade AWS and GCP environments: containers, auto-scaling, observability and zero-downtime CI/CD, with the whole environment defined as code in Terraform.',
     tags: ['AWS', 'Docker', 'Kubernetes', 'Terraform'],
     // Rows of server racks in a data centre
     image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1400&q=85',
@@ -107,9 +107,9 @@ export const services: ServiceItem[] = [
     slug: 'ai-ml-solutions',
     number: '05',
     title: 'AI & Machine Learning',
-    short: 'Practical AI that solves real problems — not a demo that collects dust.',
+    short: 'Practical AI that solves real problems.',
     description:
-      'LLM integrations, RAG pipelines, computer vision, predictive models and ML-powered APIs. We productionise AI features alongside your existing stack — with proper evaluation frameworks, monitoring and fallback handling so the system stays reliable in production.',
+      'LLM integrations, RAG pipelines, computer vision and ML-powered APIs, productionised with evaluation, monitoring and fallback handling.',
     tags: ['LLMs', 'PyTorch', 'RAG', 'OpenAI'],
     // Humanoid robot / AI concept
     image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1400&q=85',
@@ -130,9 +130,9 @@ export const services: ServiceItem[] = [
     slug: 'mobile-apps',
     number: '06',
     title: 'Mobile App Development',
-    short: 'Cross-platform mobile apps with native-quality feel.',
+    short: 'Cross-platform mobile apps with a native-quality feel.',
     description:
-      'React Native and Flutter apps for iOS and Android — shared codebase, native performance. From MVP to App Store launch in weeks, not months. We handle design, development, testing and submission, and set up over-the-air update pipelines so you can ship fixes without waiting for app store review.',
+      'React Native and Flutter apps for iOS and Android from one codebase, including design, testing, store submission and over-the-air updates.',
     tags: ['React Native', 'Flutter', 'iOS', 'Android'],
     // iPhone flat lay showing app interface
     image: 'https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=1400&q=85',
@@ -153,9 +153,9 @@ export const services: ServiceItem[] = [
     slug: 'ui-ux-design',
     number: '07',
     title: 'UI/UX Design & Prototyping',
-    short: 'Design that reduces friction, builds trust and converts.',
+    short: 'Design that reduces friction and builds trust.',
     description:
-      'User research, information architecture, Figma prototypes and design systems. Every screen is tested with real users before a single line of code is written. We deliver a living design system — not a static file — so your engineering team can build consistently at speed.',
+      'User research, Figma prototypes and a living design system, tested with real users before development starts.',
     tags: ['Figma', 'Design Systems', 'Prototyping', 'Research'],
     // Figma UI components on a monitor
     image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1400&q=85',
@@ -176,9 +176,9 @@ export const services: ServiceItem[] = [
     slug: 'qa-security',
     number: '08',
     title: 'QA, Testing & Security',
-    short: 'Ship with confidence — automated test suites and security audits included.',
+    short: 'Automated testing and security audits, built in.',
     description:
-      'End-to-end test automation (Playwright, Cypress), load testing, penetration testing and OWASP-aligned security reviews. Quality and security are not afterthoughts — we embed them at every layer so you go live knowing exactly what is in your codebase.',
+      'End-to-end test automation, load testing, penetration testing and OWASP-aligned reviews, embedded at every layer.',
     tags: ['Playwright', 'Cypress', 'Pen Testing', 'OWASP'],
     // Cybersecurity — padlock on digital background
     image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1400&q=85',
@@ -200,9 +200,9 @@ export const services: ServiceItem[] = [
     number: '09',
     title: 'Maintenance & Support',
     short:
-      'Ongoing monitoring, updates, and incident response so production systems stay stable after launch.',
+      'Monitoring, updates and incident response after launch.',
     description:
-      'Structured retainers for production systems: health monitoring, dependency and security patching, performance tuning, backups and restore drills, and documented change windows. We align to your uptime expectations with clear SLAs, ticketing, and regular review calls so technical debt stays visible and manageable.',
+      'Structured retainers covering health monitoring, security patching, performance tuning, backups and regular review calls, aligned to clear SLAs.',
     tags: ['SLA', 'Monitoring', 'Patching', 'Runbooks'],
     image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=85',
     image2: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1400&q=85',

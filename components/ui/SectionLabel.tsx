@@ -2,20 +2,16 @@ import type { ReactNode } from 'react'
 
 import { cn } from '@/lib/cn'
 
-type SectionLabelProps = {
-  children: ReactNode
-  className?: string
-}
-
-/** Uppercase mono label above section headings (no decorative rules). */
-export default function SectionLabel({ children, className }: SectionLabelProps) {
+/** Small uppercase eyebrow above a heading. */
+export default function SectionLabel({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <span
       className={cn(
-        'font-mono text-[11px] uppercase tracking-[0.28em] text-white-muted',
+        'inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-violet-soft',
         className
       )}
     >
+      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-violet-soft" />
       {children}
     </span>
   )

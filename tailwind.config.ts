@@ -1,80 +1,78 @@
 import type { Config } from 'tailwindcss'
 
+/**
+ * Ecom Therapy design tokens — the single source for colour, type, radius and shadow.
+ *
+ * Identity: a dark graphite interface (four elevation steps) with one electric-violet accent, a quiet
+ * cyan secondary and cool-white type. The animated home hero is the one deliberately LIGHT surface
+ * (lavender / ice-blue); its text uses the `stage-*` inks so it stays readable on that light ground.
+ * Semantic CSS variables for the same values live in globals.css.
+ */
 const config: Config = {
   content: [
-    './app/**/*.{ts,tsx,js,jsx}',
-    './components/**/*.{ts,tsx,js,jsx}',
-    './lib/**/*.{ts,tsx,js,jsx}',
-    './src/**/*.{ts,tsx,js,jsx}',
+    './app/**/*.{ts,tsx}',
+    './components/**/*.{ts,tsx}',
+    './lib/**/*.{ts,tsx}',
   ],
   theme: {
     extend: {
       colors: {
-        void: '#07080c',
-        ink: '#0c0e14',
-        pearl: '#e8eaed',
-        mist: '#94a3b8',
-        accent: {
-          DEFAULT: '#94a3b8',
-          muted: '#cbd5e1',
-          dim: 'rgba(148, 163, 184, 0.45)',
+        /* Surfaces — each step up is one elevation */
+        midnight: '#101522', // deepest: footer, alternate sections
+        graphite: '#151720', // page background
+        charcoal: '#1C202B', // cards and panels
+        slate: '#252B39', // raised: hover, inputs, featured panels
+        /* Accents */
+        violet: {
+          DEFAULT: '#7658E8', // electric violet: primary actions, fills
+          hover: '#8A70F0', // soft-lavender lift for hover / active
+          soft: '#A18BFF', // soft violet: links, icons and labels on dark
+          deep: '#4B34A8', // deep violet: tinted panels
         },
-        black: {
-          DEFAULT: '#07080c',
-          surface: '#0c0f16',
-          card: '#121722',
-          border: '#252c3a',
+        cyan: {
+          DEFAULT: '#43D9E8', // subtle cyan: figures, checks, progress end-points (sparingly)
+          deep: '#1FA9BA',
         },
-        white: {
-          pure: '#e8eaed',
-          muted: '#94a3b8',
-          DEFAULT: '#e8eaed',
+        /* Text on dark */
+        fg: '#F5F5FA', // headings and strong text
+        'fg-muted': '#A6ADBD', // body and secondary text
+        'fg-dim': '#7C8497', // metadata, placeholders
+        /* Lines on dark */
+        line: {
+          DEFAULT: '#2A3041', // hairlines and card borders
+          strong: '#394058', // hovered / emphasised borders
+        },
+        /* Light stage: text on the home hero's lavender background ONLY */
+        stage: {
+          ink: '#131828',
+          body: '#3D4B63',
+          muted: '#5A6A85',
         },
       },
       fontFamily: {
-        serif: ['var(--font-serif)', 'Georgia', 'serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+        /** Only for the code-editor illustration in the hero (a real editor uses a monospace face). */
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
+      /* Type scale — Poppins. Size, line-height, tracking and weight travel together. */
       fontSize: {
-        'fluid-hero': 'clamp(3.35rem, 9vw, 7.25rem)',
-        'fluid-h2': 'clamp(2.15rem, 4.8vw, 4rem)',
-        'fluid-h3': 'clamp(1.55rem, 3.2vw, 2.75rem)',
-        'fluid-display': 'clamp(4rem, 12vw, 9rem)',
+        'fluid-hero': ['clamp(2.5rem, 5.4vw, 4.4rem)', { lineHeight: '1.08', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'fluid-h1': ['clamp(2rem, 3.8vw, 3.1rem)', { lineHeight: '1.14', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'fluid-h2': ['clamp(1.65rem, 2.8vw, 2.4rem)', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'fluid-h3': ['clamp(1.2rem, 1.7vw, 1.45rem)', { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'fluid-lead': ['clamp(1rem, 1.2vw, 1.125rem)', { lineHeight: '1.7', fontWeight: '400' }],
+      },
+      maxWidth: {
+        site: '80rem',
       },
       boxShadow: {
-        glow: '0 0 72px -24px rgba(148, 163, 184, 0.22)',
-        lift: '0 24px 80px -40px rgba(0, 0, 0, 0.88)',
-      },
-      backgroundImage: {
-        'mesh-hero':
-          'radial-gradient(ellipse 100% 80% at 88% 8%, rgba(255, 255, 255, 0.06), transparent 55%), radial-gradient(ellipse 65% 55% at 0% 100%, rgba(100, 116, 139, 0.09), transparent 52%)',
-        'grain-noise':
-          "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E\")",
-      },
-      animation: {
-        'blink-cursor': 'blink 1s step-end infinite',
-        'float-up': 'floatUp 7s ease-in-out infinite',
-        marquee: 'marquee 30s linear infinite',
-        breathe: 'breathe 14s ease-in-out infinite',
-      },
-      keyframes: {
-        blink: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0' },
-        },
-        floatUp: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-12px)' },
-        },
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
-        breathe: {
-          '0%, 100%': { opacity: '0.5', transform: 'scale(1)' },
-          '50%': { opacity: '0.85', transform: 'scale(1.03)' },
-        },
+        /* Dark UI: depth comes from a faint top highlight + a deep, tight drop shadow. */
+        card: 'inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 36px -24px rgba(0, 0, 0, 0.7)',
+        lift: 'inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 28px 48px -26px rgba(0, 0, 0, 0.85)',
+        btn: 'inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 22px -12px rgba(118, 88, 232, 0.75)',
+        'btn-hover': 'inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 14px 26px -12px rgba(138, 112, 240, 0.8)',
+        /* The light hero's one floating chip. */
+        stage: '0 1px 2px rgba(19, 24, 40, 0.05), 0 12px 32px -18px rgba(75, 52, 168, 0.28)',
       },
     },
   },

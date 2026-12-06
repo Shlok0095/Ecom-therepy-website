@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  /* Lenis handles smoothing; native smooth scroll fights inertia and feels "long". */
+  scroll-behavior: auto;
+  scrollbar-gutter: stable;
+}
+
+/* Minimal rail (Hashgraph-style): thin thumb, native system pointer. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 5px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 9999px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-shimmer,
+  .animate-mesh {
+    animation: none !important;
+  }
+}
+
+body {
+  min-height: 100vh;
+  background-color: #020306;
+  color: #fafafa;
+}
+
+@media (pointer: fine) and (min-width: 768px) {
+  html.custom-cursor,
+  html.custom-cursor body {
+    cursor: none !important;
+  }
+
+  /* Tailwind utilities (e.g. cursor-pointer) load after base; re-assert hide on interactive surfaces */
+  html.custom-cursor a,
+  html.custom-cursor button,
+  html.custom-cursor [role='button'],
+  html.custom-cursor input,
+  html.custom-cursor textarea,
+  html.custom-cursor select,
+  html.custom-cursor label,
+  html.custom-cursor [data-cursor='pointer'],
+  html.custom-cursor [data-magnetic] {
+    cursor: none !important;
+  }
+}
+
+::selection {
+  background: rgba(250, 250, 250, 0.2);
+  color: #ffffff;
+}
+
+.glass {
+  @apply border border-white/10 bg-white/[0.06] shadow-card backdrop-blur-xl;
+}
+
+.glass-hover {
+  @apply transition-all duration-300 hover:border-white/25 hover:bg-white/[0.08] hover:shadow-glow;
+}
+
+.img-duotone {
+  filter: grayscale(1) contrast(1.08) brightness(0.95);
+  mix-blend-mode: luminosity;
+}
+
+.cta-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 60%
+  );
+  animation: ctaShimmer 2.6s linear infinite;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+@keyframes ctaShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-12deg);
+  }
+}
+
+.flip-card {
+  perspective: 1400px;
+}
+
+.flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.flip-card:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Editorial story home */
+.story-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/*
+ * Clip-mask for headline word reveals (hashgraphvc style).
+ * [data-story-word] slides UP from below an invisible boundary.
+ * The parent [data-story-line] span that wraps each word must hide overflow.
+ */
+[data-story-line] span:not([data-story-word]) {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+/* Particle-field vignette overlay — dims the edges so text pops */
+.story-vignette {
+  background: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    transparent 40%,
+    rgba(3, 5, 9, 0.55) 100%
+  );
+}
+
+/* ─── Loading screen bar (hashgraphvc style) ─────────────────────────────── */
+@keyframes loadingFill {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(0%); }
+}
+
+.loading-fill {
+  animation: loadingFill 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+
+@keyframes loadingLabelFade {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.loading-label {
+  animation: loadingLabelFade 0.4s ease 0.8s both;
+}
+
+/* Marquee keyframe */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+
+/*
+ * ─── Section scroll-snap ──────────────────────────────────────────────────────
+ *
+ * CSS scroll-snap on html/body conflicts with Lenis: the browser snap engine
+ * tries to force-stop at section boundaries while Lenis is mid-animation,
+ * producing visible judder during fast/forceful scrolling.
+ *
+ * Navigation between sections is handled by Lenis (SectionRail prev/next and
+ * the INDEX panel jumps).  We intentionally leave native snap OFF.
+ */
+
+/* ─── Hashgraphvc section layout: full-viewport chapters ─────────────────── */
+section[id^="story-"] {
+  min-height: 100svh;
+}
+
+/* ─── Per-section content reveal clip helper ─────────────────────────────── */
+.clip-reveal {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.story-btn-shimmer-inner::before {
+  content: '';
+  position: absolute;
+  inset: -45%;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 62%
+  );
+  animation: storyBtnShimmer 5s cubic-bezier(0.14, 1, 0.34, 1) infinite;
+  opacity: 0.85;
+}
+
+@keyframes storyBtnShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-12deg);
+  }
+}
+
+@media (pointer: fine) and (min-width: 768px) {
+  html.custom-cursor * {
+    cursor: none !important;
+  }
+}
