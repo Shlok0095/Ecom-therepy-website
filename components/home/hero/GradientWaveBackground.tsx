@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 /**
- * The light, airy backdrop: stacked white → ice-blue → lavender gradients, large translucent discs
+ * The white backdrop: near-white gradients with faint grey light, large translucent discs
  * in the upper-left, three overlapping curved surfaces that sweep toward the bottom, soft radial
  * light behind the illustration, and two small dotted corners.
  *
@@ -9,7 +9,7 @@ import type { CSSProperties } from 'react'
  * rasterised once and merely composited as they drift.
  */
 const DOTS: CSSProperties = {
-  backgroundImage: 'radial-gradient(circle, #8ea3f2 1.7px, transparent 2.3px)',
+  backgroundImage: 'radial-gradient(circle, #d0d0d0 1.7px, transparent 2.3px)',
   backgroundSize: '14px 14px',
 }
 
@@ -27,18 +27,18 @@ export default function GradientWaveBackground() {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(135deg, #ffffff 0%, #f4f8ff 30%, #eaf1ff 58%, #efeaff 82%, #f3eeff 100%)',
+            'linear-gradient(135deg, #ffffff 0%, #fcfcfc 30%, #fafafa 58%, #fcfcfc 82%, #ffffff 100%)',
         }}
       />
 
-      {/* Radial light pooling behind the illustration + a lavender bloom top-right */}
+      {/* Radial light pooling behind the illustration + a faint grey bloom top-right */}
       <div
         className="absolute inset-0"
         style={{
           background: [
-            'radial-gradient(ellipse 46% 56% at 72% 46%, rgba(255,255,255,0.95) 0%, rgba(214,226,255,0.55) 45%, rgba(214,226,255,0) 75%)',
-            'radial-gradient(ellipse 30% 36% at 96% 12%, rgba(206,190,255,0.5) 0%, rgba(206,190,255,0) 100%)',
-            'radial-gradient(ellipse 40% 40% at 8% 96%, rgba(170,196,255,0.4) 0%, rgba(170,196,255,0) 100%)',
+            'radial-gradient(ellipse 46% 56% at 72% 46%, rgba(0,0,0,0.035) 0%, rgba(0,0,0,0.015) 45%, rgba(0,0,0,0) 75%)',
+            'radial-gradient(ellipse 30% 36% at 96% 12%, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0) 100%)',
+            'radial-gradient(ellipse 40% 40% at 8% 96%, rgba(0,0,0,0.025) 0%, rgba(0,0,0,0) 100%)',
           ].join(','),
         }}
       />
@@ -53,24 +53,24 @@ export default function GradientWaveBackground() {
         <defs>
           <radialGradient id="disc-a" cx="0.35" cy="0.3" r="0.8">
             <stop offset="0" stopColor="#ffffff" stopOpacity="0.85" />
-            <stop offset="0.55" stopColor="#d6e1ff" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#bcc6fb" stopOpacity="0.45" />
+            <stop offset="0.55" stopColor="#f2f2f2" stopOpacity="0.6" />
+            <stop offset="1" stopColor="#e6e6e6" stopOpacity="0.5" />
           </radialGradient>
           <radialGradient id="disc-b" cx="0.4" cy="0.35" r="0.85">
             <stop offset="0" stopColor="#ffffff" stopOpacity="0.9" />
-            <stop offset="1" stopColor="#dccffb" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#ececec" stopOpacity="0.5" />
           </radialGradient>
           <linearGradient id="disc-c" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#c3d3ff" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#e6defb" stopOpacity="0.15" />
+            <stop offset="0" stopColor="#f0f0f0" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#f7f7f7" stopOpacity="0.2" />
           </linearGradient>
         </defs>
         <circle cx="120" cy="40" r="500" fill="url(#disc-a)" />
-        <circle cx="120" cy="40" r="500" fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="1.5" />
+        <circle cx="120" cy="40" r="500" fill="none" stroke="#e3e3e3" strokeOpacity="0.8" strokeWidth="1.5" />
         <circle cx="360" cy="230" r="300" fill="url(#disc-b)" />
-        <circle cx="360" cy="230" r="300" fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.5" />
+        <circle cx="360" cy="230" r="300" fill="none" stroke="#e3e3e3" strokeOpacity="0.85" strokeWidth="1.5" />
         <circle cx="30" cy="420" r="230" fill="url(#disc-c)" />
-        <circle cx="30" cy="420" r="230" fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="1.2" />
+        <circle cx="30" cy="420" r="230" fill="none" stroke="#e3e3e3" strokeOpacity="0.65" strokeWidth="1.2" />
       </svg>
 
       {/* Surface A: the broad swoosh from the top-left corner down toward the bottom-centre */}
@@ -82,9 +82,9 @@ export default function GradientWaveBackground() {
       >
         <defs>
           <linearGradient id="surf-a" x1="0" y1="0" x2="0.9" y2="1">
-            <stop offset="0" stopColor="#c6d4ff" stopOpacity="0.6" />
-            <stop offset="0.55" stopColor="#d9d3fb" stopOpacity="0.38" />
-            <stop offset="1" stopColor="#e9e3fb" stopOpacity="0.12" />
+            <stop offset="0" stopColor="#e9e9e9" stopOpacity="0.6" />
+            <stop offset="0.55" stopColor="#efefef" stopOpacity="0.38" />
+            <stop offset="1" stopColor="#f5f5f5" stopOpacity="0.12" />
           </linearGradient>
         </defs>
         <path
@@ -94,8 +94,8 @@ export default function GradientWaveBackground() {
         <path
           d="M1020 -60 C960 150 790 250 630 380 C480 505 340 650 120 735 C40 765 -30 790 -80 815"
           fill="none"
-          stroke="#fff"
-          strokeOpacity="0.8"
+          stroke="#e3e3e3"
+          strokeOpacity="0.9"
           strokeWidth="1.6"
         />
       </svg>
@@ -109,9 +109,9 @@ export default function GradientWaveBackground() {
       >
         <defs>
           <linearGradient id="surf-b" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#b6c3fb" stopOpacity="0.42" />
-            <stop offset="0.6" stopColor="#c9c4fb" stopOpacity="0.3" />
-            <stop offset="1" stopColor="#dcd2fb" stopOpacity="0.2" />
+            <stop offset="0" stopColor="#e4e4e4" stopOpacity="0.42" />
+            <stop offset="0.6" stopColor="#ebebeb" stopOpacity="0.3" />
+            <stop offset="1" stopColor="#f1f1f1" stopOpacity="0.2" />
           </linearGradient>
         </defs>
         <path
@@ -121,13 +121,13 @@ export default function GradientWaveBackground() {
         <path
           d="M-80 470 C150 400 360 470 570 600 C730 700 970 740 1210 690 C1330 665 1430 630 1520 596"
           fill="none"
-          stroke="#fff"
-          strokeOpacity="0.85"
+          stroke="#e3e3e3"
+          strokeOpacity="0.9"
           strokeWidth="1.5"
         />
       </svg>
 
-      {/* Surface C: pale lavender sheet in the upper-right */}
+      {/* Surface C: faint sheet in the upper-right */}
       <svg
         className="hero-drift-1 absolute inset-0 h-full w-full"
         style={{ animationDuration: '58s', animationDirection: 'alternate-reverse' }}
@@ -137,8 +137,8 @@ export default function GradientWaveBackground() {
       >
         <defs>
           <linearGradient id="surf-c" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#e2d9fb" stopOpacity="0.7" />
-            <stop offset="1" stopColor="#f3efff" stopOpacity="0.25" />
+            <stop offset="0" stopColor="#f0f0f0" stopOpacity="0.7" />
+            <stop offset="1" stopColor="#f7f7f7" stopOpacity="0.25" />
           </linearGradient>
         </defs>
         <path
@@ -148,8 +148,8 @@ export default function GradientWaveBackground() {
         <path
           d="M560 -60 C730 30 840 210 1040 262 C1210 306 1350 252 1520 150"
           fill="none"
-          stroke="#fff"
-          strokeOpacity="0.8"
+          stroke="#e3e3e3"
+          strokeOpacity="0.85"
           strokeWidth="1.4"
         />
       </svg>

@@ -14,7 +14,7 @@ type CtaBandProps = {
   primaryHref?: string
 }
 
-/** Closing call-to-action used at the bottom of the main pages: the one violet-tinted panel on a dark page. */
+/** Closing call-to-action used at the bottom of the main pages: the one raised, lighter panel on a dark page. */
 export default function CtaBand({
   label = 'Contact',
   title = 'Share your requirements, timeline, and constraints.',
@@ -26,15 +26,15 @@ export default function CtaBand({
     <section className="relative bg-graphite py-20 md:py-24">
       <Container>
         <Reveal distance={24}>
-          <div className="relative overflow-hidden rounded-3xl border border-violet-soft/20 bg-[linear-gradient(125deg,#2b2266_0%,#1d2037_52%,#161a2a_100%)] px-7 py-12 shadow-lift md:px-14 md:py-14">
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-[linear-gradient(125deg,#fafafa_0%,#f5f5f5_100%)] px-7 py-12 shadow-card md:px-14 md:py-14">
             {/* quiet decorative rings, echoing the hero's discs */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-white/[0.07] bg-gradient-to-br from-violet-soft/[0.14] to-transparent"
+              className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border border-black/[0.06] bg-gradient-to-br from-black/[0.04] to-transparent"
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute -bottom-40 right-1/3 h-72 w-72 rounded-full border border-white/[0.05]"
+              className="pointer-events-none absolute -bottom-40 right-1/3 h-72 w-72 rounded-full border border-black/[0.05]"
             />
             <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
               <div className="max-w-xl">

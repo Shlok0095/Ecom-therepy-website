@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 
+import StageGallery from '@/components/process/StageGallery'
 import Timeline, { type ProcessStep } from '@/components/process/Timeline'
 import CtaBand from '@/components/site/CtaBand'
 import PageHero from '@/components/ui/PageHero'
 
 export const metadata: Metadata = {
   title: 'Process',
+  alternates: { canonical: '/process' },
   description:
     'A transparent, milestone-driven delivery process with working software at the end of every sprint.',
 }
@@ -76,6 +78,7 @@ export default function ProcessPage() {
         title="A clear process, start to launch."
         description="Milestone-driven, with working software at the end of every sprint."
       />
+      <StageGallery />
       <Timeline steps={steps} />
       <CtaBand
         label="Next step"

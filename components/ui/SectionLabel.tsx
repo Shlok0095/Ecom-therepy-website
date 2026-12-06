@@ -11,7 +11,7 @@ export default function SectionLabel({ children, className }: { children: ReactN
         className
       )}
     >
-      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-violet-soft" />
+      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
       {children}
     </span>
   )

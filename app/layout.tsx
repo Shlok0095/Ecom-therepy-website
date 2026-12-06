@@ -1,21 +1,16 @@
+import { GeistSans } from 'geist/font/sans'
 import type { Metadata, Viewport } from 'next'
-import { Poppins } from 'next/font/google'
 
 import ClickSpark from '@/components/reactbits/ClickSpark'
+import FloatingContact from '@/components/site/FloatingContact'
 import Footer from '@/components/site/Footer'
 import Header from '@/components/site/Header'
 import ScrollProgress from '@/components/site/ScrollProgress'
+import SiteLoader from '@/components/site/SiteLoader'
+import { LOADER_BOOT_SCRIPT } from '@/lib/loader'
 import { SITE } from '@/lib/site'
 
 import './globals.css'
-
-/** One typeface for the whole site. next/font self-hosts it and sets a size-matched fallback, so swapping causes no layout shift. */
-const poppins = Poppins({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -33,21 +28,27 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#151720',
-  colorScheme: 'dark',
+  themeColor: '#FFFFFF',
+  colorScheme: 'light',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={poppins.variable}>
-      <body className="bg-graphite font-sans text-base text-fg-muted antialiased">
+    // suppressHydrationWarning: the boot script below sets data-loader on <html> before React hydrates.
+    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
+      <body className="bg-graphite font-sans text-base text-fg-body antialiased">
+        <script dangerouslySetInnerHTML={{ __html: LOADER_BOOT_SCRIPT }} />
+        <noscript>
+          <style>{'#site-loader{display:none!important}'}</style>
+        </noscript>
+        <SiteLoader />
         <a
           href="#main"
-          className="sr-only z-[100] rounded-xl bg-violet px-5 py-3 text-sm font-medium text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[100] rounded-xl bg-violet px-5 py-3 text-sm font-medium text-on-primary focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           Skip to content
         </a>
-        <ClickSpark sparkColor="#A18BFF" sparkSize={9} sparkRadius={20} sparkCount={7} sparkWidth={1.5} duration={480}>
+        <ClickSpark sparkColor="#333333" sparkSize={9} sparkRadius={20} sparkCount={7} sparkWidth={1.5} duration={480}>
           <ScrollProgress />
           <Header />
           <main id="main" className="relative">
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <Footer />
         </ClickSpark>
+        <FloatingContact />
       </body>
     </html>
   )

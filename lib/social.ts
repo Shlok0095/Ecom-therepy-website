@@ -1,10 +1,12 @@
-/** Official social & messaging links */
+import { CONTACT, whatsappHref } from '@/lib/contact'
+
+/** Official social & messaging links. The WhatsApp number itself lives in lib/contact.ts. */
 export const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/in/ecom-therapy-pvt-ltd-704768238/',
   instagram: 'https://www.instagram.com/ecom_therapy_pvt_ltd/',
-  whatsappBusiness: 'https://wa.me/919122872786',
+  whatsappBusiness: whatsappHref(),
   /** Digits only (country code + number) for wa.me ?text= links */
-  whatsappBusinessPhone: '919122872786',
+  whatsappBusinessPhone: CONTACT.whatsappNumber,
 } as const
 
 /** Public booking page — override with NEXT_PUBLIC_CALENDLY_URL if you change event types */

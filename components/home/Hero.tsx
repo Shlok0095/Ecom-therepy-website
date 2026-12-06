@@ -3,12 +3,14 @@
 import HeroVisual from '@/components/home/hero/HeroVisual'
 import TechnologyHeroBackground from '@/components/home/hero/TechnologyHeroBackground'
 import BlurText from '@/components/reactbits/BlurText'
+import CountUp from '@/components/reactbits/CountUp'
 import RotatingText from '@/components/reactbits/RotatingText'
 import ShinyText from '@/components/reactbits/ShinyText'
 import SplitText from '@/components/reactbits/SplitText'
 import { Button } from '@/components/ui/Button'
 import Container from '@/components/ui/Container'
 import Reveal from '@/components/ui/Reveal'
+import { SITE_STATS } from '@/lib/stats'
 
 export default function Hero() {
   return (
@@ -18,12 +20,12 @@ export default function Hero() {
       <Container className="relative grid flex-1 items-center gap-2 pb-32 pt-32 lg:grid-cols-12 lg:gap-0 lg:pb-36 lg:pt-28">
         <div className="relative z-10 lg:col-span-7 lg:pr-6">
           <Reveal trigger="mount" distance={14} duration={0.7}>
-            <span className="inline-flex items-center gap-3 rounded-full border border-violet/20 bg-white/75 px-4 py-2 shadow-stage backdrop-blur-md">
-              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-violet" />
+            <span className="inline-flex items-center gap-3 rounded-full border border-line bg-white/80 px-4 py-2 shadow-stage backdrop-blur-md">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
               <ShinyText
                 text="Software engineering · Cloud · AI"
-                color="#5A6A85"
-                shineColor="#7658E8"
+                color="#666666"
+                shineColor="#000000"
                 speed={3.2}
                 className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.16em]"
               />
@@ -59,7 +61,7 @@ export default function Hero() {
                 texts={['web', 'cloud', 'AI']}
                 effect="blur"
                 rotationInterval={2800}
-                mainClassName="text-violet"
+                mainClassName="text-accent"
               />
             </div>
           </div>
@@ -81,6 +83,26 @@ export default function Hero() {
                 View services
               </Button>
             </div>
+          </Reveal>
+
+          <Reveal trigger="mount" delay={0.7} distance={18}>
+            <dl
+              data-testid="hero-stats"
+              className="mt-10 grid max-w-[34rem] grid-cols-2 gap-x-6 gap-y-7 border-t border-line pt-7 sm:grid-cols-4 sm:gap-x-4 lg:mt-12 xl:max-w-[38rem] xl:gap-x-6"
+            >
+              {SITE_STATS.map((stat, i) => (
+                <div key={stat.id} className="flex flex-col-reverse">
+                  <dt className="mt-1.5 text-[0.8rem] leading-snug text-fg-muted sm:text-sm">{stat.label}</dt>
+                  <dd className="flex items-baseline text-[2.2rem] font-semibold leading-none tracking-tight text-stage-ink sm:text-[2.4rem] xl:text-[2.7rem]">
+                    <CountUp to={stat.to} duration={2.2} delay={0.9 + i * 0.12} />
+                    <span aria-hidden className="text-accent">
+                      {stat.suffix}
+                    </span>
+                    <span className="sr-only">{stat.suffix}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </Reveal>
         </div>
 

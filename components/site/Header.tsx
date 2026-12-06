@@ -8,26 +8,25 @@ import PillNav from '@/components/reactbits/PillNav'
 import { NAV_LINKS, SITE, activeNavHref } from '@/lib/site'
 
 /**
- * Re-skin PillNav as smoked glass: translucent graphite, a restrained hairline, muted inactive links,
- * and a soft-violet pill for the active / hovered item. It reads against both the light home hero
- * and the dark pages.
+ * Re-skin PillNav as clean frosted white: a restrained hairline, dark inactive links, and a soft light-grey
+ * pill (black text) for the active / hovered item. It reads against the white hero and every page.
  */
 const NAV_THEME = {
-  '--pn-surface': 'rgba(21, 23, 32, 0.9)',
-  '--pn-solid': '#151720',
-  '--pn-edge': 'rgba(255, 255, 255, 0.1)',
-  '--pn-rim': 'rgba(255, 255, 255, 0.06)',
-  '--pn-shadow': '0 18px 40px -18px rgba(8, 10, 20, 0.65), 0 4px 12px -6px rgba(8, 10, 20, 0.45)',
-  '--pn-text': '#a6adbd',
-  '--pn-strong': '#f5f5fa',
-  '--pn-pill': 'linear-gradient(180deg, rgba(138, 112, 240, 0.4) 0%, rgba(118, 88, 232, 0.26) 100%)',
-  '--pn-pill-ink': '#f5f5fa',
-  '--pn-pill-shadow': 'inset 0 0 0 1px rgba(161, 139, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1)',
-  '--pn-dot': '#a18bff',
-  '--pn-ring': 'rgba(161, 139, 255, 0.6)',
-  '--pn-row-hover': 'rgba(255, 255, 255, 0.05)',
-  '--pn-tile': 'linear-gradient(180deg, #272d3c 0%, #1c202b 100%)',
-  '--pn-tile-rim': 'inset 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
+  '--pn-surface': 'rgba(255, 255, 255, 0.9)',
+  '--pn-solid': '#ffffff',
+  '--pn-edge': 'rgba(0, 0, 0, 0.09)',
+  '--pn-rim': 'rgba(255, 255, 255, 0.9)',
+  '--pn-shadow': '0 10px 30px -14px rgba(0, 0, 0, 0.18), 0 2px 8px -4px rgba(0, 0, 0, 0.08)',
+  '--pn-text': '#333333',
+  '--pn-strong': '#000000',
+  '--pn-pill': 'linear-gradient(180deg, #f5f5f5 0%, #ececec 100%)',
+  '--pn-pill-ink': '#000000',
+  '--pn-pill-shadow': 'inset 0 0 0 1px rgba(0, 0, 0, 0.07)',
+  '--pn-dot': '#000000',
+  '--pn-ring': 'rgba(0, 0, 0, 0.5)',
+  '--pn-row-hover': 'rgba(0, 0, 0, 0.04)',
+  '--pn-tile': 'linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%)',
+  '--pn-tile-rim': 'inset 0 0 0 1px rgba(0, 0, 0, 0.08)',
   '--pn-mark': '34px',
 } as CSSProperties
 
@@ -49,10 +48,10 @@ export default function Header() {
             logoHref="/"
             logoAlt={`${SITE.name} — home`}
             logo={
-              /* The brand mark's alpha, filled with soft violet so it reads on the dark tile. */
+              /* The brand mark's alpha, filled with black so it reads on the white tile. */
               <span
                 aria-hidden
-                className="block h-full w-full bg-violet-soft"
+                className="block h-full w-full bg-fg"
                 style={{
                   maskImage: 'url(/branding/ecom-therapy-mark.png)',
                   WebkitMaskImage: 'url(/branding/ecom-therapy-mark.png)',

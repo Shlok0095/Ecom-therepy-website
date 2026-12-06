@@ -34,8 +34,8 @@ const PAD_BOTTOM = 11
 /** The 960x600 design canvas is scaled to the display's width (692px). */
 const SCREEN_SCALE = (LID_W - 2 * RIM - 2 * PAD_X) / SCREEN_W
 
-const ALU = 'linear-gradient(180deg,#3b405a 0%,#262a3d 100%)'
-const ALU_SIDE = 'linear-gradient(180deg,#2c3047 0%,#171a29 100%)'
+const ALU = 'linear-gradient(180deg,#373737 0%,#161616 100%)'
+const ALU_SIDE = 'linear-gradient(180deg,#242424 0%,#0a0a0a 100%)'
 
 const abs: CSSProperties = { position: 'absolute' }
 const preserve3d: CSSProperties = { transformStyle: 'preserve-3d' }
@@ -47,54 +47,54 @@ function Deck() {
     <svg viewBox={`0 0 ${W} ${D}`} width={W} height={D} style={{ display: 'block' }} aria-hidden>
       <defs>
         <linearGradient id="sc-deck" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#40455f" />
-          <stop offset="0.45" stopColor="#2c3047" />
-          <stop offset="1" stopColor="#202337" />
+          <stop offset="0" stopColor="#3d3d3d" />
+          <stop offset="0.45" stopColor="#242424" />
+          <stop offset="1" stopColor="#121212" />
         </linearGradient>
         <linearGradient id="sc-sheen" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.1" />
-          <stop offset="0.45" stopColor="#fff" stopOpacity="0" />
-          <stop offset="1" stopColor="#8f9bff" stopOpacity="0.1" />
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.1" />
+          <stop offset="0.45" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="1" stopColor="#a7a7a7" stopOpacity="0.1" />
         </linearGradient>
         <radialGradient id="sc-bloom" cx="0.5" cy="0.45" r="0.65">
-          <stop offset="0" stopColor="#7c8cff" stopOpacity="0.2" />
-          <stop offset="1" stopColor="#7c8cff" stopOpacity="0" />
+          <stop offset="0" stopColor="#959595" stopOpacity="0.2" />
+          <stop offset="1" stopColor="#959595" stopOpacity="0" />
         </radialGradient>
         {/* one rounded-key tile repeated across each row: a handful of elements, no per-key DOM */}
         <pattern id="sc-key" x="40" y="0" width="48" height="32" patternUnits="userSpaceOnUse">
-          <rect x="2" y="3" width="44" height="26" rx="5" fill="#2a2f47" />
-          <rect x="2" y="3" width="44" height="2.5" rx="1.2" fill="#3a4062" />
+          <rect x="2" y="3" width="44" height="26" rx="5" fill="#222222" />
+          <rect x="2" y="3" width="44" height="2.5" rx="1.2" fill="#373737" />
         </pattern>
         <pattern id="sc-fn" x="40" y="0" width="48" height="16" patternUnits="userSpaceOnUse">
-          <rect x="2" y="1" width="44" height="13" rx="3.5" fill="#252a41" />
+          <rect x="2" y="1" width="44" height="13" rx="3.5" fill="#161616" />
         </pattern>
       </defs>
 
       <rect width={W} height={D} rx="14" fill="url(#sc-deck)" />
       <rect width={W} height={D} rx="14" fill="url(#sc-sheen)" />
-      <rect width={W} height="10" rx="3" fill="#0d0f19" opacity="0.7" />
+      <rect width={W} height="10" rx="3" fill="#050505" opacity="0.7" />
 
       {/* keyboard */}
-      <rect x="32" y="24" width="656" height="200" rx="11" fill="#0b0d17" />
+      <rect x="32" y="24" width="656" height="200" rx="11" fill="#040404" />
       <rect x="40" y="31" width="640" height="16" fill="url(#sc-fn)" />
       {[50, 82, 114, 146].map((y) => (
         <rect key={y} x="40" y={y} width="640" height="32" fill="url(#sc-key)" />
       ))}
       <rect x="40" y="178" width="144" height="32" fill="url(#sc-key)" />
-      <rect x="190" y="181" width="322" height="26" rx="5" fill="#2a2f47" />
-      <rect x="190" y="181" width="322" height="2.5" rx="1.2" fill="#3a4062" />
+      <rect x="190" y="181" width="322" height="26" rx="5" fill="#222222" />
+      <rect x="190" y="181" width="322" height="2.5" rx="1.2" fill="#373737" />
       {[518, 566].map((x) => (
-        <rect key={x} x={x} y="181" width="44" height="26" rx="5" fill="#2a2f47" />
+        <rect key={x} x={x} y="181" width="44" height="26" rx="5" fill="#222222" />
       ))}
       {[616, 646].map((x) => (
-        <rect key={x} x={x} y="190" width="28" height="17" rx="4" fill="#2a2f47" />
+        <rect key={x} x={x} y="190" width="28" height="17" rx="4" fill="#222222" />
       ))}
       <rect x="32" y="24" width="656" height="200" rx="11" fill="url(#sc-bloom)" />
 
       {/* trackpad */}
-      <rect x="250" y="240" width="220" height="46" rx="9" fill="#242840" stroke="#363c5c" strokeWidth="1" />
+      <rect x="250" y="240" width="220" height="46" rx="9" fill="#151515" stroke="#323232" strokeWidth="1" />
       <rect x="250" y="240" width="220" height="46" rx="9" fill="url(#sc-sheen)" />
-      <rect x="322" y={D - 7} width="76" height="3" rx="1.5" fill="#12141f" opacity="0.8" />
+      <rect x="322" y={D - 7} width="76" height="3" rx="1.5" fill="#060606" opacity="0.8" />
     </svg>
   )
 }
@@ -167,7 +167,7 @@ export default function ShowcaseLaptop({ slides, active, direction, floating, cl
             width: 760,
             height: 560,
             background:
-              'radial-gradient(closest-side, rgba(118,88,232,0.34) 0%, rgba(67,217,232,0.1) 52%, rgba(118,88,232,0) 100%)',
+              'radial-gradient(closest-side, rgba(108,108,108,0.34) 0%, rgba(181,181,181,0.1) 52%, rgba(108,108,108,0) 100%)',
           }}
         />
         {/* contact shadow, in step with the float */}
@@ -180,7 +180,7 @@ export default function ShowcaseLaptop({ slides, active, direction, floating, cl
             top: HINGE_Y + 70,
             width: 680,
             height: 86,
-            background: 'radial-gradient(closest-side, rgba(4,6,16,0.75) 0%, rgba(4,6,16,0.3) 55%, rgba(4,6,16,0) 100%)',
+            background: 'radial-gradient(closest-side, rgba(2,2,2,0.75) 0%, rgba(2,2,2,0.3) 55%, rgba(2,2,2,0) 100%)',
           }}
         />
 
@@ -217,7 +217,7 @@ export default function ShowcaseLaptop({ slides, active, direction, floating, cl
                       boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
                     }}
                   >
-                    <div style={{ ...abs, inset: RIM, borderRadius: 15, background: '#06070e' }}>
+                    <div style={{ ...abs, inset: RIM, borderRadius: 15, background: '#020202' }}>
                       <span
                         style={{
                           ...abs,
@@ -227,8 +227,8 @@ export default function ShowcaseLaptop({ slides, active, direction, floating, cl
                           height: 4,
                           marginLeft: -2,
                           borderRadius: 999,
-                          background: '#1b2036',
-                          boxShadow: '0 0 0 1px #2a3050',
+                          background: '#101010',
+                          boxShadow: '0 0 0 1px #242424',
                         }}
                       />
                       <div
@@ -240,7 +240,7 @@ export default function ShowcaseLaptop({ slides, active, direction, floating, cl
                           bottom: PAD_BOTTOM,
                           overflow: 'hidden',
                           borderRadius: 5,
-                          background: '#0a0b12',
+                          background: '#030303',
                         }}
                       >
                         <GlareHover
@@ -286,7 +286,7 @@ export default function ShowcaseLaptop({ slides, active, direction, floating, cl
                             ...abs,
                             inset: 0,
                             background:
-                              'linear-gradient(118deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(140,160,255,0.05) 100%)',
+                              'linear-gradient(118deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 70%, rgba(170,170,170,0.05) 100%)',
                           }}
                         />
                       </div>
@@ -308,7 +308,7 @@ export default function ShowcaseLaptop({ slides, active, direction, floating, cl
                   }}
                 >
                   <Deck />
-                  <div style={{ ...abs, left: 0, top: 0, width: LID_W, height: DECK_D, borderRadius: 14, background: '#12141f', transform: `translateZ(${-TK}px)` }} />
+                  <div style={{ ...abs, left: 0, top: 0, width: LID_W, height: DECK_D, borderRadius: 14, background: '#060606', transform: `translateZ(${-TK}px)` }} />
                   <div
                     style={{
                       ...abs,
@@ -316,7 +316,7 @@ export default function ShowcaseLaptop({ slides, active, direction, floating, cl
                       top: DECK_D,
                       width: LID_W,
                       height: TK,
-                      background: 'linear-gradient(180deg,#4a4f6b 0%,#2a2e45 100%)',
+                      background: 'linear-gradient(180deg,#484848 0%,#212121 100%)',
                       transformOrigin: '50% 0',
                       transform: 'rotateX(-90deg)',
                     }}

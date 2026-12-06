@@ -16,9 +16,9 @@ type Particle = {
 }
 
 const TONES = {
-  cyan: '94,200,255',
-  blue: '128,150,255',
-  violet: '176,152,255',
+  cyan: '90,90,90',
+  blue: '130,130,130',
+  violet: '60,60,60',
 } as const
 
 /** Fixed, hand-placed so server and client markup agree and the composition stays balanced. */
@@ -57,7 +57,7 @@ export default function MovingParticles() {
                 top: p.y - glow / 2,
                 width: glow,
                 height: glow,
-                background: `radial-gradient(closest-side, rgba(255,255,255,0.95) 0%, rgba(${rgb},0.85) ${(p.s / glow) * 100}%, rgba(${rgb},0.25) 55%, rgba(${rgb},0) 100%)`,
+                background: `radial-gradient(closest-side, rgba(${rgb},0.55) 0%, rgba(${rgb},0.4) ${(p.s / glow) * 100}%, rgba(${rgb},0.25) 55%, rgba(${rgb},0) 100%)`,
                 '--dur': `${p.dur}s`,
                 '--delay': `${p.delay}s`,
                 '--dx': `${p.dx}px`,

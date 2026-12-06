@@ -154,7 +154,7 @@ const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
 const DotGrid = ({
   dotSize = 5,
   gap = 18,
-  baseColor = '#3a3446',
+  baseColor = '#2b2b2b',
   activeColor = '#ffffff',
   proximity = 140,
   strength = 1,

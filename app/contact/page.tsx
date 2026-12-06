@@ -5,6 +5,7 @@ import PageHero from '@/components/ui/PageHero'
 
 export const metadata: Metadata = {
   title: 'Contact',
+  alternates: { canonical: '/contact' },
   description:
     'Tell us about your project. We respond with a technical approach, timeline, and estimate within 24 hours.',
 }

@@ -12,13 +12,13 @@ import { cn } from '@/lib/cn'
  * light, with a highlight that glides toward the cursor. Every variant is the same component with different
  * colours, so height, radius, type, timing, focus ring and press feedback are identical everywhere.
  *
- *  primary   — electric-violet surface, white text
- *  secondary — tinted glass with a soft edge
+ *  primary   — black surface, white text
+ *  secondary — white surface, black text, light-grey edge
  *  icon      — square, icon-only (needs an aria-label)
  *  ghost     — a plain text link, for inline actions such as an email address (not a button)
  *
- * `tone` says what the button sits on: 'dark' (default, every page) or 'light' (the lavender home hero).
- * It changes the glass colours and keeps the highlight visible against that background.
+ * `tone` says what the button sits on: 'dark' (default, every page) or 'light'. The whole site is now white, so
+ * both tones share one look; the prop stays so existing call sites need no change.
  */
 type Variant = 'primary' | 'secondary' | 'icon' | 'ghost'
 type Size = 'sm' | 'md' | 'lg'
@@ -51,65 +51,56 @@ type Look = {
   focus: string
 }
 
-const primary = (focus: string): Look => ({
-  tint: '#7658e8',
+/** Keyboard-focus ring (the theme's --focus-ring: black, which contrasts with the white page). */
+const FOCUS = '#000000'
+
+/* The edge highlight is drawn over the fill: a white line catches the light on the black primary fill, a mid grey one on the white secondary fill. */
+const primary: Look = {
+  tint: '#000000',
   tintOpacity: 1,
   textColor: '#ffffff',
   lineColor: '#ffffff',
-  baseColor: '#d6ccff',
-  intensity: 0.95,
-  background: 'linear-gradient(180deg, #8369ef 0%, #6f50e2 100%)',
-  shadow: '0 12px 24px -14px rgba(76, 52, 190, 0.8), 0 2px 6px -2px rgba(76, 52, 190, 0.35)',
-  focus,
-})
+  baseColor: '#555555',
+  intensity: 0.9,
+  shadow: '0 1px 2px rgba(0, 0, 0, 0.16), 0 12px 22px -14px rgba(0, 0, 0, 0.5)',
+  focus: FOCUS,
+}
+
+const secondary: Look = {
+  tint: '#ffffff',
+  tintOpacity: 1,
+  textColor: '#000000',
+  lineColor: '#6b6b6b',
+  baseColor: '#c5c5c5',
+  intensity: 0.9,
+  shadow: '0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 22px -16px rgba(0, 0, 0, 0.25)',
+  focus: FOCUS,
+}
+
+const icon: Look = {
+  tint: '#ffffff',
+  tintOpacity: 1,
+  textColor: '#333333',
+  lineColor: '#6b6b6b',
+  baseColor: '#c5c5c5',
+  intensity: 0.9,
+  shadow: '0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 18px -14px rgba(0, 0, 0, 0.25)',
+  focus: FOCUS,
+}
 
 const LOOKS: Record<Exclude<Variant, 'ghost'>, Record<Tone, Look>> = {
-  primary: { dark: primary('#a18bff'), light: primary('#5b3fd0') },
-  secondary: {
-    dark: {
-      tint: '#ffffff',
-      tintOpacity: 0.06,
-      textColor: '#f5f5fa',
-      lineColor: '#ffffff',
-      baseColor: '#8b90a8',
-      intensity: 0.9,
-      shadow: '0 10px 24px -14px rgba(0, 0, 0, 0.6)',
-      focus: '#a18bff',
-    },
-    light: {
-      tint: '#7658e8',
-      tintOpacity: 0.1,
-      textColor: '#3d2b94',
-      lineColor: '#6a4be0',
-      baseColor: '#7658e8',
-      intensity: 1,
-      shadow: '0 10px 24px -16px rgba(76, 52, 190, 0.4)',
-      focus: '#5b3fd0',
-    },
-  },
-  icon: {
-    dark: {
-      tint: '#ffffff',
-      tintOpacity: 0.05,
-      textColor: '#c5cad6',
-      lineColor: '#ffffff',
-      baseColor: '#8b90a8',
-      intensity: 0.9,
-      shadow: '0 8px 18px -12px rgba(0, 0, 0, 0.6)',
-      focus: '#a18bff',
-    },
-    light: {
-      tint: '#7658e8',
-      tintOpacity: 0.1,
-      textColor: '#4a3aa0',
-      lineColor: '#6a4be0',
-      baseColor: '#7658e8',
-      intensity: 1,
-      shadow: '0 8px 18px -14px rgba(76, 52, 190, 0.4)',
-      focus: '#5b3fd0',
-    },
-  },
+  primary: { dark: primary, light: primary },
+  secondary: { dark: secondary, light: secondary },
+  icon: { dark: icon, light: icon },
 }
+
+/* Hover surface: black → #333333, white → #f5f5f5 (the fill fades with the same easing the press-scale uses). */
+const HOVER: Record<Exclude<Variant, 'ghost'>, string> = {
+  primary: 'hover:bg-[#333333]',
+  secondary: 'hover:bg-[#f5f5f5]',
+  icon: 'hover:bg-[#f5f5f5]',
+}
+const FILL_FADE = '[transition-property:transform,background-color]'
 
 const GHOST =
   'inline-flex items-center gap-2 rounded-md py-1 text-[0.9375rem] font-medium text-violet-soft underline-offset-[6px] transition-colors duration-200 hover:text-fg hover:underline motion-reduce:transition-none'
@@ -174,7 +165,7 @@ export function Button({
       // Reduced motion: the highlight rests at its idle position instead of gliding after the pointer, and the
       // press-scale is dropped. Nothing about using the button depends on the highlight.
       followMouse={!reduceMotion}
-      className={cn('specular-btn motion-reduce:transition-none motion-reduce:active:scale-100', className)}
+      className={cn('specular-btn motion-reduce:transition-none motion-reduce:active:scale-100', FILL_FADE, HOVER[variant], className)}
       style={
         {
           background: look.background,

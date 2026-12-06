@@ -28,14 +28,14 @@ export default function OrbitalNetwork({ layer }: { layer: Layer }) {
     >
       <defs>
         <linearGradient id={`orbit-stroke-${layer}`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#7fb6ff" />
-          <stop offset="0.5" stopColor="#a99cff" />
-          <stop offset="1" stopColor="#6fd0ff" />
+          <stop offset="0" stopColor="#808080" />
+          <stop offset="0.5" stopColor="#b3b3b3" />
+          <stop offset="1" stopColor="#808080" />
         </linearGradient>
         <radialGradient id={`node-glow-${layer}`}>
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.95" />
-          <stop offset="0.25" stopColor="#8fd2ff" stopOpacity="0.75" />
-          <stop offset="1" stopColor="#8fd2ff" stopOpacity="0" />
+          <stop offset="0" stopColor="#666666" stopOpacity="0.32" />
+          <stop offset="0.25" stopColor="#808080" stopOpacity="0.2" />
+          <stop offset="1" stopColor="#808080" stopOpacity="0" />
         </radialGradient>
         {/* In each orbit's own (rotated) frame: the far half sits behind the laptop, the near half in front. */}
         <clipPath id={`orbit-clip-${layer}`} clipPathUnits="userSpaceOnUse">

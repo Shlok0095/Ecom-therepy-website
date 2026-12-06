@@ -4,9 +4,11 @@ import CtaBand from '@/components/site/CtaBand'
 import PageHero from '@/components/ui/PageHero'
 import type { ProjectType } from '@/components/work/WorkCard'
 import WorkGrid from '@/components/work/WorkGrid'
+import { serviceImageId } from '@/lib/images'
 
 export const metadata: Metadata = {
   title: 'Work',
+  alternates: { canonical: '/work' },
   description:
     'The kinds of projects we take on: SaaS platforms, AI products, enterprise software, cloud infrastructure, mobile apps, and security engagements.',
 }
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 const projectTypes: ProjectType[] = [
   {
     category: 'SaaS Platforms',
-    image: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1600&q=85',
+    image: serviceImageId('web-applications', 2),
     description: 'Multi-tenant web apps with billing, role-based access, admin dashboards and real-time features.',
     examples: [
       'Operations management tools',
@@ -25,7 +27,7 @@ const projectTypes: ProjectType[] = [
   },
   {
     category: 'AI & ML Products',
-    image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1600&q=85',
+    image: serviceImageId('ai-ml-solutions', 2),
     description: 'LLM assistants, RAG search, anomaly detection and computer-vision pipelines inside your product.',
     examples: [
       'AI-powered search & Q&A',
@@ -36,25 +38,25 @@ const projectTypes: ProjectType[] = [
   },
   {
     category: 'Enterprise Software',
-    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&q=85',
+    image: serviceImageId('software-development', 2),
     description: 'Custom business software that replaces spreadsheets and manual workflows.',
     examples: ['ERP & workflow systems', 'Inventory management', 'CRM customisations', 'Finance & reporting tools'],
   },
   {
     category: 'Cloud Infrastructure',
-    image: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1600&q=85',
+    image: serviceImageId('devops-cloud', 2),
     description: 'Production-grade AWS and GCP: containers, auto-scaling, observability and zero-downtime deploys.',
     examples: ['Kubernetes clusters', 'Serverless architectures', 'Data pipelines', 'Disaster recovery setups'],
   },
   {
     category: 'Mobile Applications',
-    image: 'https://images.unsplash.com/photo-1616348436168-de43ad0db179?auto=format&fit=crop&w=1600&q=85',
+    image: serviceImageId('mobile-apps', 2),
     description: 'iOS and Android apps in React Native or Flutter, with offline support and in-app payments.',
     examples: ['Consumer apps', 'Field service tools', 'Marketplace apps', 'IoT companion apps'],
   },
   {
     category: 'Security & QA Engagements',
-    image: 'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1600&q=85',
+    image: serviceImageId('qa-security', 2),
     description: 'Standalone security audits, penetration tests and automated test suites.',
     examples: ['OWASP penetration tests', 'Automated E2E test suites', 'Load & stress testing', 'Code security reviews'],
   },

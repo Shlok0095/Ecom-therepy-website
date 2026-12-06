@@ -9,3 +9,9 @@ dist
 out
 next-env.d.ts
 
+
+.vercel
+.env*
+
+# Raw originals downloaded by scripts/build-images.mjs
+scripts/images/raw/

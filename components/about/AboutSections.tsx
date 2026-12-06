@@ -1,8 +1,8 @@
 'use client'
 
 import { CheckCircle2, Code2, Lightbulb, ShieldCheck, Users } from 'lucide-react'
-import Image from 'next/image'
 
+import SiteImage from '@/components/media/SiteImage'
 import { IconTile } from '@/components/ui/Card'
 import Reveal from '@/components/ui/Reveal'
 import Section from '@/components/ui/Section'
@@ -56,17 +56,38 @@ export function Mission() {
         </div>
 
         <Reveal distance={24} duration={0.9} className="lg:col-span-5 lg:col-start-8">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-line duo-frame shadow-lift sm:aspect-[5/4] lg:aspect-[4/5]">
-            <Image
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=85"
-              alt="Team collaborating"
-              fill
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-line shadow-lift sm:aspect-[5/4] lg:aspect-[4/5]">
+            <SiteImage
+              id="about-team"
+              aspect="auto"
               sizes="(max-width: 1024px) 100vw, 40vw"
-              className="img-duo object-cover"
+              className="absolute inset-0"
             />
           </div>
         </Reveal>
       </div>
+    </Section>
+  )
+}
+
+const workspace = [
+  { id: 'about-workspace', caption: 'Focused engineering, documented and maintainable.' },
+  { id: 'about-review', caption: 'Every change is reviewed and tested before it ships.' },
+] as const
+
+/** Two photographs of how the work is done, with a line each that restates a practice the site already states. */
+export function Workspace() {
+  return (
+    <Section tone="base" className="py-16 md:py-20">
+      <SectionHeading label="Day to day" title="Calm, careful engineering." />
+      <Reveal stagger={0.1} distance={22} role="list" className="mt-10 grid gap-5 md:grid-cols-2">
+        {workspace.map((w) => (
+          <figure key={w.id} role="listitem" className="overflow-hidden rounded-2xl border border-line bg-charcoal shadow-card">
+            <SiteImage id={w.id} aspect="16 / 10" sizes="(max-width: 768px) 100vw, 600px" className="w-full" />
+            <figcaption className="px-5 py-4 text-sm text-fg-muted">{w.caption}</figcaption>
+          </figure>
+        ))}
+      </Reveal>
     </Section>
   )
 }

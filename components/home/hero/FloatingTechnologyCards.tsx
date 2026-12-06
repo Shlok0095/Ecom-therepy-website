@@ -12,10 +12,10 @@ const tierClass: Record<CardAnchor['tier'], string> = {
 }
 
 const GLASS: CSSProperties = {
-  background: 'linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(238,243,255,0.62) 100%)',
-  border: '1px solid rgba(188,210,255,0.9)',
+  background: 'linear-gradient(145deg, rgba(255,255,255,0.96) 0%, rgba(250,250,250,0.9) 100%)',
+  border: '1px solid rgba(0,0,0,0.08)',
   boxShadow:
-    '0 24px 46px -20px rgba(70,92,214,0.5), 0 6px 14px -8px rgba(70,92,214,0.25), inset 0 1px 0 rgba(255,255,255,0.95)',
+    '0 22px 40px -22px rgba(0,0,0,0.22), 0 4px 10px -6px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.9)',
 }
 
 /**

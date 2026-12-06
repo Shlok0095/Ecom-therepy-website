@@ -111,7 +111,7 @@ function DesignScreen() {
             </div>
             <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9096b8]">Type</p>
             <p className="mt-1 text-[32px] font-bold leading-none tracking-tight text-[#151720]">
-              Aa <span className="text-[18px] font-medium text-[#6b7399]">Poppins</span>
+              Aa <span className="text-[18px] font-medium text-[#6b7399]">Geist</span>
             </p>
           </div>
 

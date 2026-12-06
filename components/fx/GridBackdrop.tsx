@@ -12,14 +12,14 @@ export default function GridBackdrop() {
         <DotGrid
           dotSize={3}
           gap={26}
-          baseColor="#1d2433"
-          activeColor="#9db2d0"
+          baseColor="#e5e5e5"
+          activeColor="#000000"
           proximity={140}
           paused={reduced}
           mouseInteraction={!reduced}
         />
       </div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_20%_0%,rgba(157,178,208,0.10),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_20%_0%,rgba(0,0,0,0.03),transparent_60%)]" />
     </div>
   )
 }

@@ -2,10 +2,12 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { memo } from 'react'
 
-import ScreenPreview from '@/components/services/ScreenPreview'
+import SiteImage from '@/components/media/SiteImage'
 import { IconTile } from '@/components/ui/Card'
 import ServiceIcon from '@/components/ui/ServiceIcon'
 import type { ServiceItem } from '@/lib/content'
+import { serviceImageId } from '@/lib/images'
+import { startingPriceLabel } from '@/lib/pricing'
 import { getServiceDetails } from '@/lib/service-details'
 
 type Props = {
@@ -18,22 +20,30 @@ type Props = {
 
 /**
  * One coverflow card. Every card has the same structure and the same box, so the carousel never reflows:
- * a preview with the service category on top, then icon and name, a short description and a Learn more link.
+ * the service's photograph (in its real colours) with the category on it, then icon and name, a short
+ * description and a Learn more link.
  * (Memoised: it re-renders only when it becomes, or stops being, the centre card.)
  */
 function ServiceCoverCard({ service, active, mounted }: Props) {
   const category = getServiceDetails(service.slug)?.category
+  const price = startingPriceLabel(service.slug)
 
   return (
-    <article className="flex h-full flex-col rounded-[inherit] border border-white/[0.08] bg-gradient-to-b from-slate to-charcoal p-2.5 shadow-[0_46px_80px_-34px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-3">
-      <div className="relative overflow-hidden rounded-[1.05rem] border border-white/[0.06] sm:rounded-[1.2rem]">
+    <article className="flex h-full flex-col rounded-[inherit] border border-line bg-gradient-to-b from-slate to-charcoal p-2.5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.28),0_1px_2px_rgba(0,0,0,0.05)] sm:p-3">
+      <div className="relative overflow-hidden rounded-[1.05rem] border border-line sm:rounded-[1.2rem]">
         {mounted ? (
-          <ScreenPreview slug={service.slug} />
+          <SiteImage
+            id={serviceImageId(service.slug, 1)}
+            alt=""
+            aspect="960 / 600"
+            sizes="(min-width: 1024px) 520px, (min-width: 640px) 60vw, 80vw"
+            vignette={false}
+          />
         ) : (
           <div className="bg-midnight" style={{ aspectRatio: '960 / 600' }} aria-hidden />
         )}
         {category && (
-          <span className="absolute bottom-2 left-2 rounded-full border border-white/10 bg-midnight/85 px-2 py-[3px] text-[0.55rem] font-semibold uppercase tracking-[0.12em] text-violet-soft sm:bottom-2.5 sm:left-2.5 sm:px-2.5 sm:py-1 sm:text-[0.62rem]">
+          <span className="absolute bottom-2 left-2 rounded-full border border-line bg-white/90 px-2 py-[3px] text-[0.55rem] font-semibold uppercase tracking-[0.12em] text-fg sm:bottom-2.5 sm:left-2.5 sm:px-2.5 sm:py-1 sm:text-[0.62rem]">
             {category}
           </span>
         )}
@@ -49,11 +59,11 @@ function ServiceCoverCard({ service, active, mounted }: Props) {
         <p className="mt-3 line-clamp-3 text-pretty text-[0.84rem] leading-relaxed text-fg-muted sm:text-[0.92rem]">
           {service.short}
         </p>
-        <div className="mt-auto pt-4">
+        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
           <Link
             href={`/services/${service.slug}`}
             tabIndex={active ? undefined : -1}
-            className="group/more inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-2 text-sm font-medium text-fg transition-colors duration-200 hover:border-violet-soft/45 hover:bg-white/[0.09] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-soft"
+            className="group/more inline-flex items-center gap-2 rounded-full border border-line-strong bg-white px-4 py-2 text-sm font-medium text-fg transition-colors duration-200 hover:border-line-hover hover:bg-ash focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-soft"
           >
             Learn more
             <span className="sr-only">about {service.title}</span>
@@ -62,6 +72,14 @@ function ServiceCoverCard({ service, active, mounted }: Props) {
               aria-hidden
             />
           </Link>
+          {price && (
+            <p className="text-right leading-none">
+              <span className="block text-[0.58rem] font-medium uppercase tracking-[0.12em] text-fg-muted sm:text-[0.62rem]">From</span>
+              <span data-testid="card-price" className="mt-1 block text-[0.95rem] font-semibold tabular-nums text-fg sm:text-[1.05rem]">
+                {price}
+              </span>
+            </p>
+          )}
         </div>
       </div>
     </article>

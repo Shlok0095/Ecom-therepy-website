@@ -13,10 +13,13 @@ export const SITE = {
   responseTime: 'Within 24 hours, Monday – Saturday',
   quoteHref: '/ecom-therapy-pricing-guide.html',
   logo: '/branding/ecom-therapy-logo.png',
+  /** The script "et" mark (transparent PNG): filled with a colour wherever it is used, e.g. the header and the loader. */
+  mark: '/branding/ecom-therapy-mark.png',
 } as const
 
 export const NAV_LINKS = [
   { label: 'Services', href: '/services' },
+  { label: 'Solutions', href: '/solutions' },
   { label: 'Work', href: '/work' },
   { label: 'Process', href: '/process' },
   { label: 'About', href: '/about' },
@@ -45,4 +48,21 @@ export const TECH_STACK = [
   'LLMs',
   'React Native',
   'Terraform',
+] as const
+
+/**
+ * More of the stack, shown as a third row of the home page's technology marquee (the first two rows are TECH_STACK).
+ * They are the platforms named under each service's Specialisms (lib/specialisms.ts).
+ */
+export const MORE_TECH = [
+  'Shopify',
+  'WordPress',
+  'PHP',
+  'Laravel',
+  'Flutter',
+  'Kotlin',
+  'Swift',
+  'Azure',
+  'Google Cloud',
+  'Figma',
 ] as const

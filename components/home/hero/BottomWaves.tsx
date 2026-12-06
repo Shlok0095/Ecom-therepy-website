@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react'
 
 /**
- * Layered waves along the foot of the hero: lavender, soft blue and periwinkle at the back, a stronger
- * blue crest, and finally the page's own graphite (#151720) so the light hero flows into the dark
+ * Layered waves along the foot of the hero: light, mid and dark greys at the back, a darker
+ * blue crest, and finally the page's own white (#ffffff) so the hero flows into the white
  * content below with no hard edge. Each layer is one very wide SVG that slides horizontally; its period
  * divides half its width, so the -50% loop is seamless.
  */
@@ -34,11 +34,11 @@ type Layer = {
 }
 
 const LAYERS: Layer[] = [
-  { id: 'lavender', base: 80, amp: 22, period: 1200, phase: 300, from: '#ebe7ff', to: '#ddd7fb', opacity: 0.95, dur: 78 },
-  { id: 'sky', base: 104, amp: 26, period: 600, phase: 150, from: '#d6e4ff', to: '#c2d4fd', opacity: 0.95, dur: 56, reverse: true },
-  { id: 'periwinkle', base: 132, amp: 24, period: 1200, phase: 700, from: '#a9bcf8', to: '#8ea6f4', opacity: 0.92, dur: 42 },
-  { id: 'brand', base: 166, amp: 17, period: 600, phase: 40, from: '#7691ef', to: '#4f6eea', opacity: 0.9, dur: 32, reverse: true },
-  { id: 'canvas', base: 204, amp: 13, period: 1200, phase: 420, from: '#151720', to: '#151720', opacity: 1, dur: 48 },
+  { id: 'lavender', base: 80, amp: 22, period: 1200, phase: 300, from: '#f9f9f9', to: '#f4f4f4', opacity: 0.95, dur: 78 },
+  { id: 'sky', base: 104, amp: 26, period: 600, phase: 150, from: '#f5f5f5', to: '#eeeeee', opacity: 0.95, dur: 56, reverse: true },
+  { id: 'periwinkle', base: 132, amp: 24, period: 1200, phase: 700, from: '#f0f0f0', to: '#e8e8e8', opacity: 0.92, dur: 42 },
+  { id: 'brand', base: 166, amp: 17, period: 600, phase: 40, from: '#eaeaea', to: '#e0e0e0', opacity: 0.9, dur: 32, reverse: true },
+  { id: 'canvas', base: 204, amp: 13, period: 1200, phase: 420, from: '#ffffff', to: '#ffffff', opacity: 1, dur: 48 },
 ]
 
 export default function BottomWaves() {

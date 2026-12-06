@@ -71,20 +71,20 @@ interface Engine {
 
 const THEMES: Record<string, Record<string, string>> = {
   dark: {
-    '--pn-surface': 'rgba(38, 35, 46, 0.66)',
-    '--pn-solid': '#26232e',
+    '--pn-surface': 'rgba(18,18,18,0.66)',
+    '--pn-solid': '#121212',
     '--pn-edge': 'rgba(255, 255, 255, 0.08)',
     '--pn-rim': 'rgba(255, 255, 255, 0.07)',
     '--pn-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
     '--pn-text': 'rgba(244, 244, 245, 0.64)',
     '--pn-strong': '#f4f4f5',
     '--pn-pill': 'linear-gradient(180deg, #ffffff 0%, #ebebf0 100%)',
-    '--pn-pill-ink': '#121016',
+    '--pn-pill-ink': '#050505',
     '--pn-pill-shadow': 'inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 16px -6px rgba(0, 0, 0, 0.6)',
     '--pn-dot': '#f4f4f5',
     '--pn-ring': 'rgba(244, 244, 245, 0.55)',
     '--pn-row-hover': 'rgba(255, 255, 255, 0.06)',
-    '--pn-tile': 'linear-gradient(180deg, #3a3644 0%, #27242f 100%)',
+    '--pn-tile': 'linear-gradient(180deg, #2c2c2c 0%, #131313 100%)',
     '--pn-tile-rim':
       'inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px -4px rgba(0, 0, 0, 0.7)'
   },
@@ -216,7 +216,7 @@ const contrastInk = (color?: string): string | null => {
     return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
   };
   const luminance = 0.2126 * channel(0) + 0.7152 * channel(2) + 0.0722 * channel(4);
-  return luminance > 0.36 ? '#121016' : '#ffffff';
+  return luminance > 0.36 ? '#050505' : '#ffffff';
 };
 
 const readVar = (element: Element, name: string) => parseFloat(getComputedStyle(element).getPropertyValue(name)) || 0;

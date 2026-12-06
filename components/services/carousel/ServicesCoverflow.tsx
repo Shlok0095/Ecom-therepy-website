@@ -18,7 +18,7 @@ function Arrow({ dir, onClick }: { dir: 'prev' | 'next'; onClick: () => void }) 
       onClick={onClick}
       aria-label={dir === 'prev' ? 'Previous service' : 'Next service'}
       className={cn(
-        'absolute top-1/2 z-[200] grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/[0.14] bg-midnight/70 text-fg shadow-[0_10px_24px_-10px_rgba(0,0,0,0.8)] transition-[background-color,border-color,transform] duration-200 hover:border-violet-soft/50 hover:bg-slate active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-soft motion-reduce:transition-none sm:h-11 sm:w-11',
+        'absolute top-1/2 z-[200] grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line-strong bg-white/90 text-fg shadow-[0_6px_16px_-8px_rgba(0,0,0,0.25)] transition-[background-color,border-color,transform] duration-200 hover:border-violet-soft/50 hover:bg-slate active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-soft motion-reduce:transition-none sm:h-11 sm:w-11',
         dir === 'prev' ? 'left-1 sm:left-5 lg:left-9' : 'right-1 sm:right-5 lg:right-9'
       )}
     >
@@ -42,7 +42,7 @@ function Dots({ api }: { api: DepthCarouselApi }) {
             <span
               className={cn(
                 'block h-1.5 rounded-full transition-[width,background-color] duration-300 motion-reduce:transition-none',
-                i === api.active ? 'w-6 bg-violet-soft' : 'w-1.5 bg-white/25 group-hover:bg-white/45'
+                i === api.active ? 'w-6 bg-violet-soft' : 'w-1.5 bg-black/15 group-hover:bg-black/30'
               )}
             />
           </button>
@@ -64,10 +64,10 @@ export default function ServicesCoverflow() {
         Our nine services
       </h2>
 
-      {/* one soft violet light behind the centre card */}
+      {/* one soft white light behind the centre card */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[44%] h-[34rem] w-[min(90rem,140vw)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(118,88,232,0.2),rgba(67,217,232,0.05)_55%,transparent)]"
+        className="pointer-events-none absolute left-1/2 top-[44%] h-[34rem] w-[min(90rem,140vw)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(0,0,0,0.05),rgba(0,0,0,0.015)_55%,transparent)]"
       />
 
       <Reveal distance={28} duration={0.9} trigger="mount">

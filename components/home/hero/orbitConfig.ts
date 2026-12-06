@@ -45,8 +45,8 @@ export const ORBITS: Orbit[] = [
     back: 0.5,
     front: 0.66,
     nodes: [
-      { dur: 34, phase: 0.08, r: 4.2, color: '#5cc8ff' },
-      { dur: 34, phase: 0.58, r: 2.8, color: '#9aa8ff' },
+      { dur: 34, phase: 0.08, r: 4.2, color: '#333333' },
+      { dur: 34, phase: 0.58, r: 2.8, color: '#777777' },
     ],
   },
   {
@@ -60,8 +60,8 @@ export const ORBITS: Orbit[] = [
     back: 0.42,
     front: 0.6,
     nodes: [
-      { dur: 27, phase: 0.36, r: 4.6, color: '#8f9bff' },
-      { dur: 27, phase: 0.86, r: 2.6, color: '#5cc8ff' },
+      { dur: 27, phase: 0.36, r: 4.6, color: '#444444' },
+      { dur: 27, phase: 0.86, r: 2.6, color: '#555555' },
     ],
   },
   {
@@ -75,8 +75,8 @@ export const ORBITS: Orbit[] = [
     back: 0.36,
     front: 0.52,
     nodes: [
-      { dur: 41, phase: 0.2, r: 4, color: '#b79cff' },
-      { dur: 41, phase: 0.7, r: 2.6, color: '#7fb6ff' },
+      { dur: 41, phase: 0.2, r: 4, color: '#3d3d3d' },
+      { dur: 41, phase: 0.7, r: 2.6, color: '#707070' },
     ],
   },
   {
@@ -90,7 +90,7 @@ export const ORBITS: Orbit[] = [
     back: 0.4,
     front: 0.56,
     minor: true,
-    nodes: [{ dur: 21, phase: 0.5, r: 3.4, color: '#5cc8ff' }],
+    nodes: [{ dur: 21, phase: 0.5, r: 3.4, color: '#3a3a3a' }],
   },
 ]
 

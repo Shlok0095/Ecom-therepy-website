@@ -1,0 +1,354 @@
+[
+  {
+    "slot": "web-development-1",
+    "source": "pexels",
+    "photographer": "Ofspace LLC, Culture",
+    "pageUrl": "https://www.pexels.com/photo/16323581/",
+    "alt": "Developer at a desk using two monitors, one showing a web page with browser dev tools and the other a code editor",
+    "cdnUrl": "https://images.pexels.com/photos/16323581/pexels-photo-16323581.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "web-development-2",
+    "source": "pexels",
+    "photographer": "Tranmautritam",
+    "pageUrl": "https://www.pexels.com/photo/326518/",
+    "alt": "Two desktop monitors showing website page layout designs and a folder of page thumbnails in a bright home studio",
+    "cdnUrl": "https://images.pexels.com/photos/326518/pexels-photo-326518.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "web-applications-1",
+    "source": "pexels",
+    "photographer": "Kampus Production",
+    "pageUrl": "https://www.pexels.com/photo/8636589/",
+    "alt": "Desktop monitor on a white desk showing a data dashboard with bar charts, line graphs and tables, a laptop beside it",
+    "cdnUrl": "https://images.pexels.com/photos/8636589/pexels-photo-8636589.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "web-applications-2",
+    "source": "pexels",
+    "photographer": "Muhammad Jawadur Rahman",
+    "pageUrl": "https://www.pexels.com/photo/15096572/",
+    "alt": "Group of six colleagues around a large wall display showing an analytics dashboard while one points at a chart",
+    "cdnUrl": "https://images.pexels.com/photos/15096572/pexels-photo-15096572.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "software-development-1",
+    "source": "pexels",
+    "photographer": "cottonbro studio",
+    "pageUrl": "https://www.pexels.com/photo/6804068/",
+    "alt": "Software developers working at shared desks with multiple monitors and laptops in a bright loft office with large windows",
+    "cdnUrl": "https://images.pexels.com/photos/6804068/pexels-photo-6804068.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "software-development-2",
+    "source": "pexels",
+    "photographer": "Antonio Batinić",
+    "pageUrl": "https://www.pexels.com/photo/4164418/",
+    "alt": "Close-up of a code editor on a dark screen showing syntax-highlighted React component code",
+    "cdnUrl": "https://images.pexels.com/photos/4164418/pexels-photo-4164418.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "devops-cloud-1",
+    "source": "pexels",
+    "photographer": "Brett Sayles",
+    "pageUrl": "https://www.pexels.com/photo/4508751/",
+    "alt": "Aisle between rows of black server cabinets in a data centre with a monitor on a wheeled cart at the far end",
+    "cdnUrl": "https://images.pexels.com/photos/4508751/pexels-photo-4508751.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "devops-cloud-2",
+    "source": "pexels",
+    "photographer": "panumas nikhomkhai",
+    "pageUrl": "https://www.pexels.com/photo/1148820/",
+    "alt": "Close-up of server hard drive bays glowing blue with green status LEDs and network cables running above them",
+    "cdnUrl": "https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "ai-ml-solutions-1",
+    "source": "pexels",
+    "photographer": "Mikhail Nilov",
+    "pageUrl": "https://www.pexels.com/photo/7988748/",
+    "alt": "Two engineers at a desk reviewing code on a curved monitor and laptop, with a large display of blue data visualisation beside them",
+    "cdnUrl": "https://images.pexels.com/photos/7988748/pexels-photo-7988748.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "ai-ml-solutions-2",
+    "source": "pexels",
+    "photographer": "ThisIsEngineering",
+    "pageUrl": "https://www.pexels.com/photo/3861957/",
+    "alt": "Laptop in a bright office showing a data analysis graph with a spiking line, the kind of output reviewed when testing a machine-learning model",
+    "cdnUrl": "https://images.pexels.com/photos/3861957/pexels-photo-3861957.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "mobile-apps-1",
+    "source": "pexels",
+    "photographer": "Tranmautritam",
+    "pageUrl": "https://www.pexels.com/photo/6406691/",
+    "alt": "Hand holding a smartphone showing a dark mobile wallet app welcome screen with a Get Started button, design mockups behind",
+    "cdnUrl": "https://images.pexels.com/photos/6406691/pexels-photo-6406691.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "mobile-apps-2",
+    "source": "pexels",
+    "photographer": "Firos nv",
+    "pageUrl": "https://www.pexels.com/photo/8171308/",
+    "alt": "Smartphone on a desk stand showing an app interface in front of a laptop with code and a monitor of app screens",
+    "cdnUrl": "https://images.pexels.com/photos/8171308/pexels-photo-8171308.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "ui-ux-design-1",
+    "source": "pexels",
+    "photographer": "Pixabay",
+    "pageUrl": "https://www.pexels.com/photo/273230/",
+    "alt": "Hand-drawn paper wireframe layouts for a website on a dark desk beside pencils, an eraser, tape and a smartphone",
+    "cdnUrl": "https://images.pexels.com/photos/273230/pexels-photo-273230.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "ui-ux-design-2",
+    "source": "pexels",
+    "photographer": "ThisIsEngineering",
+    "pageUrl": "https://www.pexels.com/photo/3912478/",
+    "alt": "Two designers seen from behind studying printed app screen mockups with handwritten flow notes on a whiteboard",
+    "cdnUrl": "https://images.pexels.com/photos/3912478/pexels-photo-3912478.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "qa-security-1",
+    "source": "unsplash",
+    "photographer": "FlyD",
+    "pageUrl": "https://unsplash.com/photos/red-padlock-on-black-computer-keyboard-mT7lXZPjk7U",
+    "alt": "Brass padlock standing on a laptop keyboard lit in red and green, a visual concept for cybersecurity and data protection",
+    "cdnUrl": "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1600&q=85"
+  },
+  {
+    "slot": "qa-security-2",
+    "source": "pexels",
+    "photographer": "Olia Danilevich",
+    "pageUrl": "https://www.pexels.com/photo/4974912/",
+    "alt": "Hands typing on a laptop showing terminal windows with test output and red error lines next to a second laptop",
+    "cdnUrl": "https://images.pexels.com/photos/4974912/pexels-photo-4974912.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "maintenance-1",
+    "source": "pexels",
+    "photographer": "ThisIsEngineering",
+    "pageUrl": "https://www.pexels.com/photo/3862132/",
+    "alt": "Engineer seen from behind at a control room desk with several monitors showing status windows and an aerial map",
+    "cdnUrl": "https://images.pexels.com/photos/3862132/pexels-photo-3862132.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "maintenance-2",
+    "source": "pexels",
+    "photographer": "Gustavo Fring",
+    "pageUrl": "https://www.pexels.com/photo/6285166/",
+    "alt": "Customer support agent wearing a headset with a microphone, working on a laptop at a dark desk in a bright office",
+    "cdnUrl": "https://images.pexels.com/photos/6285166/pexels-photo-6285166.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "industry-ecommerce",
+    "source": "pexels",
+    "photographer": "Kampus Production",
+    "pageUrl": "https://www.pexels.com/photo/man-and-woman-wrapping-product-on-the-table-7289724/",
+    "alt": "Two small-business owners wrap a product in paper at a wooden table beside a laptop, with boxes and a clothing rack behind them",
+    "cdnUrl": "https://images.pexels.com/photos/7289724/pexels-photo-7289724.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "industry-fintech",
+    "source": "pexels",
+    "photographer": "Pavel Danilyuk",
+    "pageUrl": "https://www.pexels.com/photo/a-person-making-payment-using-smartphone-6812431/",
+    "alt": "A customer holds a smartphone over a white card terminal to pay by contactless tap while the cashier looks on at the counter",
+    "cdnUrl": "https://images.pexels.com/photos/6812431/pexels-photo-6812431.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "industry-healthcare",
+    "source": "pexels",
+    "photographer": "Tima Miroshnichenko",
+    "pageUrl": "https://www.pexels.com/photo/a-man-and-patient-looking-the-digital-tablet-6010865/",
+    "alt": "A clinician in navy scrubs sits beside a patient in a hospital room and reviews information on a tablet",
+    "cdnUrl": "https://images.pexels.com/photos/6010865/pexels-photo-6010865.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "industry-logistics",
+    "source": "pexels",
+    "photographer": "Tiger Lily",
+    "pageUrl": "https://www.pexels.com/photo/photo-of-a-man-scanning-products-in-a-warehouse-4483942/",
+    "alt": "A warehouse worker in a beanie and vest scans pallet racking with a handheld barcode scanner while holding a tablet",
+    "cdnUrl": "https://images.pexels.com/photos/4483942/pexels-photo-4483942.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "industry-education",
+    "source": "pexels",
+    "photographer": "Max Fischer",
+    "pageUrl": "https://www.pexels.com/photo/a-two-girls-using-laptop-with-classmates-5212695/",
+    "alt": "A teacher and a group of students gather around two laptops in a classroom, working on a shared screen activity",
+    "cdnUrl": "https://images.pexels.com/photos/5212695/pexels-photo-5212695.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "industry-manufacturing",
+    "source": "pexels",
+    "photographer": "Freek Wolsink",
+    "pageUrl": "https://www.pexels.com/photo/industrial-robot-arm-in-a-manufacturing-facility-34207359/",
+    "alt": "A yellow industrial robot arm and automated assembly cell inside a modern manufacturing facility, with visitors behind",
+    "cdnUrl": "https://images.pexels.com/photos/34207359/pexels-photo-34207359.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "stage-strategy",
+    "source": "pexels",
+    "photographer": "Alena Darmel",
+    "pageUrl": "https://www.pexels.com/photo/a-woman-near-a-board-with-post-its-discussing-with-a-group-of-people-7710044/",
+    "alt": "A team holds a planning workshop in a loft office as a woman presents sticky notes on a flipchart to colleagues on sofas",
+    "cdnUrl": "https://images.pexels.com/photos/7710044/pexels-photo-7710044.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "stage-design",
+    "source": "pexels",
+    "photographer": "Fabian Wiktor",
+    "pageUrl": "https://www.pexels.com/photo/person-writing-on-white-paper-3471423/",
+    "alt": "A designer's hand sketches a smartphone app interface with icons on paper at a desk during UI wireframing",
+    "cdnUrl": "https://images.pexels.com/photos/3471423/pexels-photo-3471423.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "stage-development",
+    "source": "pexels",
+    "photographer": "Mikhail Nilov",
+    "pageUrl": "https://www.pexels.com/photo/back-view-shot-of-a-man-working-on-his-computer-7988113/",
+    "alt": "A developer in a white shirt works at a curved monitor showing lines of HTML code, with a laptop and a plant beside the desk",
+    "cdnUrl": "https://images.pexels.com/photos/7988113/pexels-photo-7988113.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "stage-testing",
+    "source": "pexels",
+    "photographer": "Jakub Zerdzicki",
+    "pageUrl": "https://www.pexels.com/photo/graphic-tablet-checklist-performing-project-tasks-27745609/",
+    "alt": "A hand with a stylus ticks off a test checklist on a tablet next to a laptop and large monitor on a desk",
+    "cdnUrl": "https://images.pexels.com/photos/27745609/pexels-photo-27745609.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "stage-deployment",
+    "source": "pexels",
+    "photographer": "panumas nikhomkhai",
+    "pageUrl": "https://www.pexels.com/photo/it-technician-working-in-data-center-server-room-37605911/",
+    "alt": "An IT engineer types at a workstation in a blue-lit server room, with racks of network equipment and cabling beside the desk",
+    "cdnUrl": "https://images.pexels.com/photos/37605911/pexels-photo-37605911.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "stage-support",
+    "source": "pexels",
+    "photographer": "Kampus Production",
+    "pageUrl": "https://www.pexels.com/photo/man-in-gray-shirt-working-on-a-desktop-computer-8204321/",
+    "alt": "A support engineer wearing a headset types at a desk while a monitor beside him shows green performance dashboards",
+    "cdnUrl": "https://images.pexels.com/photos/8204321/pexels-photo-8204321.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "about-team",
+    "source": "pexels",
+    "photographer": "Rashed Hossain",
+    "pageUrl": "https://www.pexels.com/photo/collaborative-teamwork-in-a-modern-office-setting-32866724/",
+    "alt": "A group of eight colleagues stand around a standing desk, discussing something on a laptop in a bright modern office",
+    "cdnUrl": "https://images.pexels.com/photos/32866724/pexels-photo-32866724.jpeg?auto=compress&cs=tinysrgb&w=2400"
+  },
+  {
+    "slot": "about-workspace",
+    "source": "pexels",
+    "photographer": "Rodeo Software",
+    "pageUrl": "https://www.pexels.com/photo/empty-interior-of-a-modern-office-16254452/",
+    "alt": "A quiet modern office with rows of desks, monitors and ergonomic chairs, plants in planters and tall windows with warm daylight",
+    "cdnUrl": "https://images.pexels.com/photos/16254452/pexels-photo-16254452.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "about-review",
+    "source": "pexels",
+    "photographer": "Christina Morillo",
+    "pageUrl": "https://www.pexels.com/photo/two-women-looking-at-the-code-at-laptop-1181263/",
+    "alt": "Two engineers lean over one laptop showing a dark code editor while one points at a line of code during a review",
+    "cdnUrl": "https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "contact-support",
+    "source": "pexels",
+    "photographer": "Vitaly Gariev",
+    "pageUrl": "https://www.pexels.com/photo/business-professional-on-phone-in-modern-office-36766751/",
+    "alt": "A smiling professional in a shirt and tie takes a phone call at his desk in a glass-walled office with a laptop open",
+    "cdnUrl": "https://images.pexels.com/photos/36766751/pexels-photo-36766751.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "solution-digital-marketing-1",
+    "source": "pexels",
+    "photographer": "Darlene Alderson",
+    "pageUrl": "https://www.pexels.com/photo/7970846/",
+    "alt": "Two colleagues discuss printed marketing reports at a wooden table while a third person types on a laptop showing a social media marketing slide.",
+    "cdnUrl": "https://images.pexels.com/photos/7970846/pexels-photo-7970846.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "solution-digital-marketing-2",
+    "source": "pexels",
+    "photographer": "Mikael Blomkvist",
+    "pageUrl": "https://www.pexels.com/photo/6476247/",
+    "alt": "A hand holds a tablet showing a digital marketing donut chart while smiling colleagues sit blurred around a meeting table in the background.",
+    "cdnUrl": "https://images.pexels.com/photos/6476247/pexels-photo-6476247.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "solution-data-engineering-1",
+    "source": "pexels",
+    "photographer": "Brett Sayles",
+    "pageUrl": "https://www.pexels.com/photo/5480781/",
+    "alt": "A row of black perforated server cabinets in a data centre, with red and blue network cables visible through the mesh doors.",
+    "cdnUrl": "https://images.pexels.com/photos/5480781/pexels-photo-5480781.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "solution-data-engineering-2",
+    "source": "pexels",
+    "photographer": "panumas nikhomkhai",
+    "pageUrl": "https://www.pexels.com/photo/19226354/",
+    "alt": "A technician's hands in dark suit sleeves slide a green circuit-board network card with optical ports into a rack chassis.",
+    "cdnUrl": "https://images.pexels.com/photos/19226354/pexels-photo-19226354.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "solution-messaging-automation-1",
+    "source": "pexels",
+    "photographer": "Vitaly Gariev",
+    "pageUrl": "https://www.pexels.com/photo/36713174/",
+    "alt": "A smiling businesswoman in a rust-coloured blazer checks her smartphone at a wooden desk beside an open laptop, a mug and plants.",
+    "cdnUrl": "https://images.pexels.com/photos/36713174/pexels-photo-36713174.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "solution-messaging-automation-2",
+    "source": "pexels",
+    "photographer": "MART PRODUCTION",
+    "pageUrl": "https://www.pexels.com/photo/7709301/",
+    "alt": "A customer support agent wearing a headset and glasses types on a laptop in an office while a colleague works in the background.",
+    "cdnUrl": "https://images.pexels.com/photos/7709301/pexels-photo-7709301.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "solution-industry-software-1",
+    "source": "pexels",
+    "photographer": "FAKHRUL HASSAN",
+    "pageUrl": "https://www.pexels.com/photo/37680832/",
+    "alt": "A receptionist in a blue blazer works at a computer behind a reception counter while a smiling visitor with a shoulder bag approaches.",
+    "cdnUrl": "https://images.pexels.com/photos/37680832/pexels-photo-37680832.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "solution-industry-software-2",
+    "source": "pexels",
+    "photographer": "iMin Technology",
+    "pageUrl": "https://www.pexels.com/photo/12935049/",
+    "alt": "A shop worker holds a jar of cookies and scans its QR label with a handheld terminal in front of shelves of jars.",
+    "cdnUrl": "https://images.pexels.com/photos/12935049/pexels-photo-12935049.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "solution-it-staff-augmentation-1",
+    "source": "pexels",
+    "photographer": "Christina Morillo",
+    "pageUrl": "https://www.pexels.com/photo/1181745/",
+    "alt": "Colleagues around a long conference table join a video call with a remote coworker shown on a wall-mounted screen, one typing on a laptop.",
+    "cdnUrl": "https://images.pexels.com/photos/1181745/pexels-photo-1181745.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  },
+  {
+    "slot": "solution-it-staff-augmentation-2",
+    "source": "pexels",
+    "photographer": "olia danilevich",
+    "pageUrl": "https://www.pexels.com/photo/4974907/",
+    "alt": "A developer seen from behind works at a wooden trestle desk with a monitor and two laptops showing code and documentation.",
+    "cdnUrl": "https://images.pexels.com/photos/4974907/pexels-photo-4974907.jpeg?auto=compress&cs=tinysrgb&w=1600"
+  }
+]

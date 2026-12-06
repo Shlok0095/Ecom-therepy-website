@@ -7,20 +7,53 @@
  * inline styles, third-party component themes. Change a value in both files together.
  */
 :root {
-  --midnight: #101522;
-  --graphite: #151720;
-  --charcoal: #1c202b;
-  --slate: #252b39;
-  --violet: #7658e8;
-  --violet-hover: #8a70f0;
-  --violet-soft: #a18bff;
-  --violet-rgb: 118, 88, 232;
-  --cyan: #43d9e8;
-  --fg: #f5f5fa;
-  --fg-muted: #a6adbd;
-  --fg-dim: #7c8497;
-  --line: #2a3041;
-  color-scheme: dark;
+  /* Surfaces: page → secondary → alternate section → card → elevated → hover */
+  --background: #ffffff;
+  --background-secondary: #fafafa;
+  --background-alt: #f7f7f7;
+  --surface: #ffffff;
+  --surface-elevated: #fcfcfc;
+  --surface-hover: #f5f5f5;
+  /* Text */
+  --foreground: #000000;
+  --foreground-body: #333333;
+  --foreground-secondary: #666666;
+  --foreground-muted: #888888;
+  --foreground-disabled: #aaaaaa;
+  --foreground-inverted: #ffffff;
+  /* Borders */
+  --border: #eaeaea;
+  --border-subtle: #f0f0f0;
+  --border-strong: #dcdcdc;
+  --border-hover: #bdbdbd;
+  /* Actions */
+  --primary: #000000;
+  --primary-hover: #333333;
+  --primary-foreground: #ffffff;
+  --secondary: #ffffff;
+  --secondary-foreground: #000000;
+  --secondary-border: #dcdcdc;
+  --secondary-hover: #f5f5f5;
+  --focus-ring: #000000;
+  /* Accent: used sparingly (one highlighted word, progress bars, small dots) */
+  --accent: #ff8a3d;
+  --accent-from: #f45b4a;
+  --accent-to: #ffb347;
+  /* Legacy names, same values (kept so older rules and component themes keep working) */
+  --midnight: var(--background-alt);
+  --graphite: var(--background);
+  --charcoal: var(--surface);
+  --slate: var(--surface-elevated);
+  --violet: var(--primary);
+  --violet-hover: var(--primary-hover);
+  --violet-soft: #333333;
+  --violet-rgb: 0, 0, 0;
+  --cyan: #666666;
+  --fg: var(--foreground);
+  --fg-muted: var(--foreground-secondary);
+  --fg-dim: var(--foreground-muted);
+  --line: var(--border);
+  color-scheme: light;
 }
 
 html {
@@ -39,22 +72,22 @@ body {
 }
 
 ::selection {
-  background: rgba(var(--violet-rgb), 0.45);
-  color: #fff;
+  background: #000000;
+  color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--violet-soft);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* SpecularButton's own ring is its text colour at 55% - unreadable for white text on the light hero. Each
+/* SpecularButton's own ring is its text colour at 55% - unreadable on a black primary button and too faint on a white one. Each
    button look supplies --sb-focus (a colour that contrasts with what it sits on). The doubled class raises
    specificity above the component's baked-in outline-color utility, which the build emits after this file's
    rules - so the override can't depend on source order. Radius stays the button's own. */
 .specular-btn.specular-btn:focus-visible {
-  outline-color: var(--sb-focus, var(--violet-soft));
+  outline-color: var(--sb-focus, var(--focus-ring));
   border-radius: var(--sb-radius);
 }
 
@@ -62,49 +95,22 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--graphite);
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #343b4f;
+  background: #dcdcdc;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4a536c;
+  background: #bdbdbd;
 }
 
-/*
- * Photography treatment: a restrained violet duotone on the dark surface. The photo is greyscaled and
- * *screened* onto the charcoal frame, so its blacks become the card colour (never a harsh black block) and
- * only its highlights stay bright; a soft violet wash laid on top with `mix-blend-mode: color` then replaces
- * the hue, so every stock image lands in the site palette. Put .duo-frame on the wrapper and .img-duo on
- * the <Image>.
- */
-.duo-frame {
-  position: relative;
-  isolation: isolate;
-  background-color: var(--charcoal);
-}
-.duo-frame::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(135deg, #a18bff 0%, #6c54d9 50%, #3a4a9e 100%);
-  mix-blend-mode: color;
-  opacity: 0.55;
-}
-.img-duo {
-  filter: grayscale(1) contrast(1.1) brightness(0.85);
-  mix-blend-mode: screen;
-}
-
-/* Interior-page header: a dark aurora (violet bloom top-left, faint cyan top-right) on midnight → graphite. */
+/* Interior-page header: a faint grey bloom top-left and a fainter one top-right on secondary → page white. */
 .page-aurora {
   background:
-    radial-gradient(ellipse 58% 90% at 6% -12%, rgba(118, 88, 232, 0.3) 0%, rgba(118, 88, 232, 0) 72%),
-    radial-gradient(ellipse 40% 70% at 100% 0%, rgba(67, 217, 232, 0.1) 0%, rgba(67, 217, 232, 0) 72%),
-    linear-gradient(180deg, #101522 0%, #151720 100%);
+    radial-gradient(ellipse 58% 90% at 6% -12%, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0) 72%),
+    radial-gradient(ellipse 40% 70% at 100% 0%, rgba(0, 0, 0, 0.025) 0%, rgba(0, 0, 0, 0) 72%),
+    linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
 }
 
 /* ------------------------------------------------------------------ */
@@ -357,5 +363,96 @@ body {
   .showcase-float,
   .showcase-shadow {
     animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* First-load screen (components/site/SiteLoader.tsx)                   */
+/* ------------------------------------------------------------------ */
+
+/* Returning visit in the same session: never painted. */
+html[data-loader='skip'] #site-loader {
+  display: none;
+}
+
+/*
+ * Fail-safe: if scripts never run (or hydration stalls) the screen still leaves by itself. The component removes
+ * the element long before this fires; it only exists so a visitor can never be stuck behind it.
+ */
+#site-loader {
+  animation: site-loader-failsafe 0.01s linear 4.5s forwards;
+}
+@keyframes site-loader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+.site-loader[data-state='leaving'] {
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* The script "et" mark, filled with a travelling light sheen over black. */
+.site-loader__mark {
+  background-image: linear-gradient(105deg, #000000 0%, #333333 32%, #bdbdbd 46%, #444444 60%, #111111 74%, #000000 100%);
+  background-size: 250% 100%;
+  animation: site-loader-sheen 2.2s ease-in-out infinite;
+}
+@keyframes site-loader-sheen {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+.site-loader__bar {
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* While the loader is up, the home hero's keyframes wait, so its entrance plays once the loader has gone. */
+html[data-loader='on'] .hero-ambient,
+html[data-loader='on'] .hero-ambient * {
+  animation-play-state: paused !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Photography: real colour + loading placeholder                        */
+/* ------------------------------------------------------------------ */
+
+/* Photos are shown in their real colours. For a black-and-white look, set --photo-filter: grayscale(1) contrast(1.06). */
+:root {
+  --photo-filter: none;
+}
+main img:not([data-keep-colour]) {
+  filter: var(--photo-filter);
+}
+
+.photo-skeleton {
+  background-color: #f5f5f5;
+  background-image: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.7) 50%, transparent 80%);
+  background-size: 220% 100%;
+  animation: photo-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes photo-shimmer {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -90% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader__mark,
+  .photo-skeleton {
+    animation: none;
+  }
+  .site-loader__bar,
+  .site-loader[data-state='leaving'] {
+    transition-duration: 0.01ms;
   }
 }

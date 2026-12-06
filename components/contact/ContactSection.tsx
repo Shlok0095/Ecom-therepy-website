@@ -1,38 +1,35 @@
 'use client'
 
-import { ChevronDown, Clock, Globe, Mail, MapPin } from 'lucide-react'
+import { ChevronDown, Clock, Globe, Mail, MapPin, Phone } from 'lucide-react'
 import type { FormEvent, ReactNode } from 'react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FaInstagram, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa'
 
+import SiteImage from '@/components/media/SiteImage'
 import Card, { IconTile } from '@/components/ui/Card'
 import { Button, IconButton } from '@/components/ui/Button'
 import Reveal from '@/components/ui/Reveal'
 import Section from '@/components/ui/Section'
+import { CONTACT, telHref, whatsappHref } from '@/lib/contact'
+import { getServiceBySlug } from '@/lib/content'
+import { enquiryTopics, getSolutionBySlug } from '@/lib/solutions'
 import { SITE } from '@/lib/site'
 import { CALENDLY_BOOKING_URL, SOCIAL_LINKS } from '@/lib/social'
 
 type FormState = {
   name: string
   email: string
+  phone: string
   company: string
   need: string
   budgetRange: string
   message: string
 }
 
-const NEEDS = [
-  'Web Development',
-  'Web Application / SaaS',
-  'Custom Software',
-  'DevOps & Cloud Infrastructure',
-  'AI / ML Integration',
-  'Mobile App',
-  'UI/UX Design',
-  'QA & Security Audit',
-  'Maintenance & Support',
-  'Not sure (discuss with us)',
-]
+const NOT_SURE = 'Not sure (discuss with us)'
+
+/** One option per service and per solution group (titles from the central lists), so each page can preselect its own. */
+const NEEDS = [...enquiryTopics(), NOT_SURE]
 
 const BUDGETS = [
   'Under ₹25,000',
@@ -58,6 +55,7 @@ function buildWhatsAppMessage(f: FormState): string {
     '',
     `*Name:* ${f.name.trim()}`,
     `*Email:* ${f.email.trim()}`,
+    f.phone.trim() ? `*Phone:* ${f.phone.trim()}` : '',
     f.company.trim() ? `*Company / Organisation:* ${f.company.trim()}` : '',
     f.need ? `*What I need:* ${f.need}` : '',
     budgetLine || '',
@@ -69,7 +67,7 @@ function buildWhatsAppMessage(f: FormState): string {
 }
 
 const fieldClass =
-  'w-full rounded-xl border border-line bg-midnight/70 px-4 py-3 text-[0.9375rem] text-fg placeholder:text-fg-dim transition-[border-color,box-shadow] duration-200 hover:border-line-strong focus:border-violet-soft focus:outline-none focus:ring-4 focus:ring-violet/20'
+  'w-full rounded-xl border border-line-strong bg-white px-4 py-3 text-[0.9375rem] text-fg placeholder:text-fg-dim transition-[border-color,box-shadow] duration-200 hover:border-line-hover focus:border-black focus:outline-none focus:ring-4 focus:ring-black/10'
 
 function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: ReactNode }) {
   return (
@@ -116,11 +114,18 @@ function Select({
   )
 }
 
-const details = [
-  { Icon: Mail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
-  { Icon: Globe, label: 'Website', value: SITE.website },
-  { Icon: MapPin, label: 'Location', value: SITE.location },
-  { Icon: Clock, label: 'Response time', value: SITE.responseTime },
+type DetailLine = { text: string; href?: string }
+
+const details: { Icon: typeof Mail; label: string; lines: DetailLine[] }[] = [
+  { Icon: Mail, label: 'Email', lines: [{ text: SITE.email, href: `mailto:${SITE.email}` }] },
+  {
+    Icon: Phone,
+    label: 'Call or WhatsApp',
+    lines: CONTACT.phones.map((p) => ({ text: p.display, href: telHref(p.tel) })),
+  },
+  { Icon: Globe, label: 'Website', lines: [{ text: SITE.website }] },
+  { Icon: MapPin, label: 'Location', lines: [{ text: SITE.location }] },
+  { Icon: Clock, label: 'Response time', lines: [{ text: SITE.responseTime }] },
 ]
 
 const socials = [
@@ -133,18 +138,33 @@ export default function ContactSection() {
   const [form, setForm] = useState<FormState>({
     name: '',
     email: '',
+    phone: '',
     company: '',
     need: '',
     budgetRange: '',
     message: '',
   })
+  const formRef = useRef<HTMLFormElement>(null)
   const set = <K extends keyof FormState>(key: K) => (value: string) => setForm((s) => ({ ...s, [key]: value }))
 
+  // A service or solution page links here with ?service=<slug>: preselect it (never overwriting a choice already made).
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('service')
+    const topic = slug ? (getServiceBySlug(slug) ?? getSolutionBySlug(slug)) : undefined
+    if (topic) setForm((f) => (f.need ? f : { ...f, need: topic.title }))
+  }, [])
+
+  // The form has no server behind it: it hands the filled-in message to WhatsApp (or the visitor's email app).
   const handleWhatsAppSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const text = buildWhatsAppMessage(form)
-    const url = `https://wa.me/${SOCIAL_LINKS.whatsappBusinessPhone}?text=${encodeURIComponent(text)}`
-    window.open(url, '_blank', 'noopener,noreferrer')
+    window.open(whatsappHref(buildWhatsAppMessage(form)), '_blank', 'noopener,noreferrer')
+  }
+
+  const handleEmail = () => {
+    if (!formRef.current?.reportValidity()) return
+    const subject = form.need && form.need !== NOT_SURE ? `Enquiry: ${form.need}` : 'Project enquiry'
+    const body = buildWhatsAppMessage(form).replace(/\*/g, '')
+    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
   return (
@@ -153,7 +173,7 @@ export default function ContactSection() {
       <Reveal distance={24} className="lg:col-span-7">
         <Card tone="featured" className="p-6 md:p-9">
           <h2 className="text-fluid-h2 text-fg">Tell us about your project</h2>
-          <form onSubmit={handleWhatsAppSubmit} className="mt-7 grid gap-5 sm:grid-cols-2">
+          <form ref={formRef} onSubmit={handleWhatsAppSubmit} className="mt-7 grid gap-5 sm:grid-cols-2">
             <Field label="Your name" htmlFor="name">
               <input
                 id="name"
@@ -180,20 +200,31 @@ export default function ContactSection() {
                 className={fieldClass}
               />
             </Field>
-            <div className="sm:col-span-2">
-              <Field label="Company / Organisation (optional)" htmlFor="company">
-                <input
-                  id="company"
-                  type="text"
-                  name="company"
-                  autoComplete="organization"
-                  placeholder="Company name"
-                  value={form.company}
-                  onChange={(e) => set('company')(e.target.value)}
-                  className={fieldClass}
-                />
-              </Field>
-            </div>
+            <Field label="Phone / WhatsApp (optional)" htmlFor="phone">
+              <input
+                id="phone"
+                type="tel"
+                name="phone"
+                inputMode="tel"
+                autoComplete="tel"
+                placeholder="+91 98765 43210"
+                value={form.phone}
+                onChange={(e) => set('phone')(e.target.value)}
+                className={fieldClass}
+              />
+            </Field>
+            <Field label="Company (optional)" htmlFor="company">
+              <input
+                id="company"
+                type="text"
+                name="company"
+                autoComplete="organization"
+                placeholder="Company name"
+                value={form.company}
+                onChange={(e) => set('company')(e.target.value)}
+                className={fieldClass}
+              />
+            </Field>
             <Field label="What do you need?" htmlFor="need">
               <Select id="need" value={form.need} onChange={set('need')} placeholder="Select a service" options={NEEDS} />
             </Field>
@@ -224,8 +255,15 @@ export default function ContactSection() {
               <Button type="submit" variant="primary" size="lg" className="w-full">
                 Send on WhatsApp →
               </Button>
-              <p className="mt-3 text-center text-xs text-fg-dim">
-                Opens WhatsApp with your answers filled in.
+              <p className="mt-3 text-center text-xs text-fg-muted">
+                Opens WhatsApp with your answers filled in.{' '}
+                <button
+                  type="button"
+                  onClick={handleEmail}
+                  className="rounded-sm text-violet-soft underline underline-offset-4 transition-colors hover:text-fg"
+                >
+                  Prefer email? Send it from your mail app.
+                </button>
               </p>
             </div>
           </form>
@@ -234,26 +272,37 @@ export default function ContactSection() {
 
       {/* Direct + booking */}
       <div className="flex flex-col gap-6 lg:col-span-5">
+        <Reveal distance={24} delay={0.05}>
+          <figure className="relative overflow-hidden rounded-2xl border border-line shadow-card">
+            <SiteImage id="contact-support" aspect="16 / 9" sizes="(max-width: 1024px) 100vw, 480px" className="w-full" />
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-midnight/90 via-midnight/55 to-transparent px-5 pb-4 pt-12 text-sm font-medium text-fg">
+              We reply within 24 hours, Monday – Saturday.
+            </figcaption>
+          </figure>
+        </Reveal>
+
         <Reveal distance={24} delay={0.1}>
           <Card tone="inset" className="p-6 md:p-8">
             <h2 className="text-fluid-h3 text-fg">Contact details</h2>
             <dl className="mt-5 divide-y divide-line">
-              {details.map(({ Icon, label, value, href }) => (
+              {details.map(({ Icon, label, lines }) => (
                 <div key={label} className="flex items-start gap-4 py-4 first:pt-0">
                   <IconTile className="h-10 w-10">
                     <Icon strokeWidth={1.7} aria-hidden />
                   </IconTile>
                   <div>
-                    <dt className="text-xs font-medium uppercase tracking-[0.12em] text-fg-dim">{label}</dt>
-                    <dd className="mt-1 text-[0.9375rem] text-fg">
-                      {href ? (
-                        <a href={href} className="underline-offset-4 hover:text-violet-soft hover:underline">
-                          {value}
-                        </a>
-                      ) : (
-                        value
-                      )}
-                    </dd>
+                    <dt className="text-xs font-medium uppercase tracking-[0.12em] text-fg-muted">{label}</dt>
+                    {lines.map(({ text, href }) => (
+                      <dd key={text} className="mt-1 text-[0.9375rem] text-fg">
+                        {href ? (
+                          <a href={href} className="underline-offset-4 hover:text-violet-soft hover:underline">
+                            {text}
+                          </a>
+                        ) : (
+                          text
+                        )}
+                      </dd>
+                    ))}
                   </div>
                 </div>
               ))}
@@ -271,7 +320,7 @@ export default function ContactSection() {
         </Reveal>
 
         <Reveal distance={24} delay={0.2}>
-          <div className="rounded-2xl border border-violet-soft/20 bg-[linear-gradient(125deg,#2b2266_0%,#1d2037_60%,#161a2a_100%)] p-6 shadow-lift md:p-8">
+          <div className="rounded-2xl border border-line bg-[linear-gradient(125deg,#fafafa_0%,#f5f5f5_100%)] p-6 shadow-card md:p-8">
             <h2 className="text-fluid-h3 text-fg">Book a call</h2>
             <p className="mt-2 text-sm leading-relaxed text-fg-muted">
               Pick a slot on Calendly for a free 30-minute call. We will review your requirements and outline next

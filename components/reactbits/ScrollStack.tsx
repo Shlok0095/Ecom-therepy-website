@@ -72,7 +72,7 @@ const CARD_SHADOW = [
 
 export const ScrollStackItem = ({ children, itemClassName = '', style }: ScrollStackItemProps) => (
   <div
-    className={`relative box-border w-full origin-top overflow-hidden rounded-[28px] border border-line bg-white text-ink will-change-transform ${itemClassName}`.trim()}
+    className={`relative box-border w-full origin-top overflow-hidden rounded-[28px] border border-line bg-white text-fg will-change-transform ${itemClassName}`.trim()}
     style={{ boxShadow: CARD_SHADOW, ...style }}
   >
     {children}

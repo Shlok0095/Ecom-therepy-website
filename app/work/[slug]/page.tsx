@@ -17,6 +17,9 @@ type PageProps = { params: { slug: string } }
 
 export const metadata: Metadata = { title: 'Case studies coming soon' }
 
+// Unknown slugs answer with a real 404 status.
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return projectTypesSlugs.map((slug) => ({ slug }))
 }

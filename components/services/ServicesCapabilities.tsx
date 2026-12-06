@@ -58,7 +58,7 @@ export default function ServicesCapabilities() {
               {tools.map((t) => (
                 <li
                   key={t}
-                  className="rounded-full border border-white/[0.07] bg-white/[0.04] px-3 py-1 text-xs font-medium text-fg-muted"
+                  className="rounded-full border border-line bg-ash px-3 py-1 text-xs font-medium text-fg-muted"
                 >
                   {t}
                 </li>

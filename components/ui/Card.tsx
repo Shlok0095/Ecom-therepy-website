@@ -8,7 +8,7 @@ type Tone = 'raised' | 'featured' | 'inset'
 const tones: Record<Tone, string> = {
   raised: 'border-line bg-charcoal shadow-card',
   featured: 'border-line-strong bg-gradient-to-b from-slate to-charcoal shadow-lift',
-  inset: 'border-line bg-midnight/70',
+  inset: 'border-line bg-midnight',
 }
 
 type CardProps<T extends ElementType> = {
@@ -18,7 +18,7 @@ type CardProps<T extends ElementType> = {
   interactive?: boolean
 } & Omit<ComponentPropsWithoutRef<T>, 'as'>
 
-/** The site's one card: a dark surface with a hairline border and 16px radius. Elevation comes from the `tone` prop. */
+/** The site's one card: a white surface with a hairline border and 16px radius. Elevation comes from the `tone` prop. */
 export default function Card<T extends ElementType = 'div'>({
   as,
   tone = 'raised',
@@ -33,7 +33,7 @@ export default function Card<T extends ElementType = 'div'>({
         'rounded-2xl border',
         tones[tone],
         interactive &&
-          'transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-violet-soft/35 hover:bg-slate hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+          'transition-[transform,box-shadow,border-color,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-line-hover hover:bg-slate hover:shadow-lift motion-reduce:transition-none motion-reduce:hover:translate-y-0',
         className
       )}
       {...props}
@@ -46,7 +46,7 @@ export function IconTile({ children, className }: { children: React.ReactNode; c
   return (
     <span
       className={cn(
-        'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet/15 text-violet-soft ring-1 ring-inset ring-violet/25 [&_svg]:h-5 [&_svg]:w-5',
+        'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ash text-fg ring-1 ring-inset ring-line [&_svg]:h-5 [&_svg]:w-5',
         className
       )}
     >
