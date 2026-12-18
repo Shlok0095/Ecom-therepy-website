@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronDown, Clock, Globe, Mail, MapPin, Phone } from 'lucide-react'
+import { ChevronDown, Clock, Globe, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import type { FormEvent, ReactNode } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { FaInstagram, FaLinkedinIn, FaWhatsapp } from 'react-icons/fa'
@@ -41,29 +41,29 @@ const BUDGETS = [
   'Not sure (discuss with us)',
 ]
 
-function formatBudgetForWhatsApp(f: FormState): string | null {
-  if (!f.budgetRange.trim()) return null
-  return `*Estimated budget:* ${f.budgetRange.trim()}`
-}
+/** The enquiry as plain text: it becomes the body of the email to SITE.email. */
+/** Longest mailto: link we hand to a mail app; longer ones are silently ignored by some of them. */
+const MAILTO_LIMIT = 1900
 
-function buildWhatsAppMessage(f: FormState): string {
-  const budgetLine = formatBudgetForWhatsApp(f)
-  const lines = [
+function buildEmailBody(f: FormState): string {
+  const details = [
+    `Name: ${f.name.trim()}`,
+    `Email: ${f.email.trim()}`,
+    f.phone.trim() && `Phone: ${f.phone.trim()}`,
+    f.company.trim() && `Company / Organisation: ${f.company.trim()}`,
+    f.need && `What I need: ${f.need}`,
+    f.budgetRange.trim() && `Estimated budget: ${f.budgetRange.trim()}`,
+  ].filter(Boolean)
+  return [
     'Hello Ecom Therapy,',
     '',
     "I'd like to discuss a project (sent from your website contact form).",
     '',
-    `*Name:* ${f.name.trim()}`,
-    `*Email:* ${f.email.trim()}`,
-    f.phone.trim() ? `*Phone:* ${f.phone.trim()}` : '',
-    f.company.trim() ? `*Company / Organisation:* ${f.company.trim()}` : '',
-    f.need ? `*What I need:* ${f.need}` : '',
-    budgetLine || '',
+    ...details,
     '',
-    '*Project details:*',
+    'Project details:',
     f.message.trim() || '(No additional details.)',
-  ]
-  return lines.filter(Boolean).join('\n')
+  ].join('\n')
 }
 
 const fieldClass =
@@ -120,9 +120,10 @@ const details: { Icon: typeof Mail; label: string; lines: DetailLine[] }[] = [
   { Icon: Mail, label: 'Email', lines: [{ text: SITE.email, href: `mailto:${SITE.email}` }] },
   {
     Icon: Phone,
-    label: 'Call or WhatsApp',
+    label: 'Call',
     lines: CONTACT.phones.map((p) => ({ text: p.display, href: telHref(p.tel) })),
   },
+  { Icon: MessageCircle, label: 'WhatsApp', lines: [{ text: CONTACT.whatsappDisplay, href: whatsappHref() }] },
   { Icon: Globe, label: 'Website', lines: [{ text: SITE.website }] },
   { Icon: MapPin, label: 'Location', lines: [{ text: SITE.location }] },
   { Icon: Clock, label: 'Response time', lines: [{ text: SITE.responseTime }] },
@@ -154,17 +155,21 @@ export default function ContactSection() {
     if (topic) setForm((f) => (f.need ? f : { ...f, need: topic.title }))
   }, [])
 
-  // The form has no server behind it: it hands the filled-in message to WhatsApp (or the visitor's email app).
-  const handleWhatsAppSubmit = (e: FormEvent<HTMLFormElement>) => {
+  // The form has no server behind it: it opens the visitor's email app with the answers filled in, addressed to
+  // SITE.email. Nothing has been sent until they press send there, so the page never claims it was.
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    window.open(whatsappHref(buildWhatsAppMessage(form)), '_blank', 'noopener,noreferrer')
-  }
-
-  const handleEmail = () => {
-    if (!formRef.current?.reportValidity()) return
     const subject = form.need && form.need !== NOT_SURE ? `Enquiry: ${form.need}` : 'Project enquiry'
-    const body = buildWhatsAppMessage(form).replace(/\*/g, '')
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    // Mail apps (and Windows) drop a mailto: link that is too long, so a very long message is trimmed to fit.
+    const build = (f: FormState) =>
+      `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildEmailBody(f))}`
+    let href = build(form)
+    let message = form.message.trim()
+    while (href.length > MAILTO_LIMIT && message.length > 0) {
+      message = message.slice(0, Math.max(0, message.length - 120))
+      href = build({ ...form, message: `${message.trimEnd()}… (shortened to fit, please add the rest when you reply)` })
+    }
+    window.location.href = href
   }
 
   return (
@@ -173,7 +178,7 @@ export default function ContactSection() {
       <Reveal distance={24} className="lg:col-span-7">
         <Card tone="featured" className="p-6 md:p-9">
           <h2 className="text-fluid-h2 text-fg">Tell us about your project</h2>
-          <form ref={formRef} onSubmit={handleWhatsAppSubmit} className="mt-7 grid gap-5 sm:grid-cols-2">
+          <form ref={formRef} onSubmit={handleSubmit} className="mt-7 grid gap-5 sm:grid-cols-2">
             <Field label="Your name" htmlFor="name">
               <input
                 id="name"
@@ -252,18 +257,15 @@ export default function ContactSection() {
               </Field>
             </div>
             <div className="sm:col-span-2">
-              <Button type="submit" variant="primary" size="lg" className="w-full">
-                Send on WhatsApp →
+              <Button type="submit" variant="primary" size="lg" className="w-full" data-testid="send-email">
+                Send enquiry by email →
               </Button>
-              <p className="mt-3 text-center text-xs text-fg-muted">
-                Opens WhatsApp with your answers filled in.{' '}
-                <button
-                  type="button"
-                  onClick={handleEmail}
-                  className="rounded-sm text-violet-soft underline underline-offset-4 transition-colors hover:text-fg"
-                >
-                  Prefer email? Send it from your mail app.
-                </button>
+              <p className="mt-3 text-center text-xs leading-relaxed text-fg-muted">
+                Opens your email app with your answers filled in, addressed to{' '}
+                <a href={`mailto:${SITE.email}`} className="rounded-sm underline underline-offset-4 transition-colors hover:text-fg">
+                  {SITE.email}
+                </a>
+                . Press send there to deliver it.
               </p>
             </div>
           </form>

@@ -64,7 +64,6 @@ export default function ContactBlock() {
                   <a href={telHref(p.tel)} className={linkClass}>
                     {p.display}
                   </a>
-                  <span className="ml-2 text-xs text-fg-muted">{p.label}</span>
                 </li>
               ))}
             </ul>

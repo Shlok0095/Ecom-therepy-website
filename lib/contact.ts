@@ -1,21 +1,18 @@
 /**
  * Business contact details: the single source for every phone, WhatsApp and call link on the site.
  *
- * The numbers are the ones already published in the company's own pricing guide
- * (public/ecom-therapy-pricing-guide.html) and used by the footer / contact form. To change a number,
- * change it here and nowhere else.
+ * The numbers were given by the site owner on 2026-12-18: one number for calls and a separate one for WhatsApp.
+ * To change a number, change it here and nowhere else (the pricing guide at
+ * public/ecom-therapy-pricing-guide.html is a separate hand-written page and prints the call number itself).
  */
 
 export const CONTACT = {
   /** WhatsApp Business: digits only, country code first, no "+" (the format wa.me expects). */
-  whatsappNumber: '919122872786',
+  whatsappNumber: '919430447195',
   /** Human-readable form of the WhatsApp number. */
-  whatsappDisplay: '+91 91228 72786',
+  whatsappDisplay: '+91 94304 47195',
   /** Numbers shown for calls. The first one is the one behind the floating call button. */
-  phones: [
-    { label: 'Primary', tel: '+919122872786', display: '+91 91228 72786' },
-    { label: 'Alternate', tel: '+919934945261', display: '+91 99349 45261' },
-  ],
+  phones: [{ label: 'Call', tel: '+919934945261', display: '+91 99349 45261' }],
 } as const
 
 export const PRIMARY_PHONE = CONTACT.phones[0]

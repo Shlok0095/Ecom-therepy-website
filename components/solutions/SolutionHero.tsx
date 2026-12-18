@@ -48,7 +48,7 @@ export default function SolutionHero({ group }: { group: SolutionGroup }) {
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Button href={whatsappHref(solutionWhatsAppMessage(group.title))} variant="primary" size="lg" data-testid="hero-whatsapp">
-                Enquire about {group.title}
+                Enquire on WhatsApp
               </Button>
               <Button href={`/contact?service=${group.slug}`} variant="secondary" size="lg" data-testid="hero-quote">
                 Request a quote

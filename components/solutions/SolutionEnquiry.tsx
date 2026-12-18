@@ -42,7 +42,7 @@ export default function SolutionEnquiry({ group }: { group: SolutionGroup }) {
                   data-testid="enquiry-whatsapp"
                 >
                   <FaWhatsapp className="h-[18px] w-[18px]" aria-hidden />
-                  Enquire about {group.title}
+                  Enquire on WhatsApp
                 </Button>
                 <Button href={`/contact?service=${group.slug}`} variant="secondary" size="lg" data-testid="enquiry-form">
                   Send an enquiry

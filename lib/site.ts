@@ -6,9 +6,9 @@ export const SITE = {
   tagline: 'Software engineering for web, cloud & AI',
   description:
     'Custom web applications, cloud infrastructure, and AI integrations, delivered with structured security practices and clear engineering ownership.',
-  email: 'hello@ecomtherapy.io',
-  website: 'www.ecomtherapy.io',
-  url: 'https://www.ecomtherapy.io',
+  email: 'info@ecomtherapy.tech',
+  website: 'ecomtherapy.tech',
+  url: 'https://ecomtherapy.tech',
   location: 'India · Remote-first · Serving global clients',
   responseTime: 'Within 24 hours, Monday – Saturday',
   quoteHref: '/ecom-therapy-pricing-guide.html',

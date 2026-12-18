@@ -4,12 +4,15 @@
  * React Bits — SpecularButton (official, free). https://reactbits.dev/
  *
  * The WebGL shader, the pointer tracking and every visual parameter below are the published component,
- * unchanged. Three small local adaptations, all marked "LOCAL":
+ * unchanged. Four small local adaptations, all marked "LOCAL":
  *   1. The root can render as a link (`as` + `href`), because a navigation target must be an <a>, not a
  *      <button> (and a <button> inside an <a> is invalid HTML).
  *   2. Sizes use fixed heights (36 / 44 / 48px, plus a square `icon` size) so every variant is the same height
  *      whatever element it renders as.
  *   3. `ElementType` is imported for (1).
+ *   4. WebGL-context lifecycle (see the LOCAL (4) note in the component): a button only holds a GPU context
+ *      while it is near the viewport and hides its canvas if the browser takes the context away, so a page
+ *      with many buttons never shows the browser's "lost context" placeholder.
  * Product styling (colours, tones, reduced motion) lives in components/ui/Button.tsx, not here.
  */
 
@@ -289,26 +292,47 @@ const SpecularButton = ({
   useEffect(() => {
     const button = buttonRef.current;
     const canvas = canvasRef.current;
-    const gl = canvas?.getContext('webgl2', {
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: false,
-      depth: false,
-      stencil: false
-    });
-    if (!button || !canvas || !gl) return undefined;
-    const program = link(gl);
-    if (!program) return undefined;
+    if (!button || !canvas) return undefined;
+
+    /* LOCAL (4): GPU-context lifecycle. Browsers cap live WebGL contexts (about 16 on desktop, fewer on phones)
+     * and a page with many buttons can exceed it; the browser then drops the oldest and paints a "sad face"
+     * placeholder over its canvas. So a button only holds a context while it is near the viewport, hides its
+     * canvas whenever the context is gone, and rebuilds the program when the context comes back. The shader,
+     * the uniforms and the frame loop below are untouched. */
+    let gl: WebGL2RenderingContext | null = null;
+    let program: WebGLProgram | null = null;
+    let buffer: WebGLBuffer | null = null;
+    let vao: WebGLVertexArrayObject | null = null;
+    let loseExt: WEBGL_lose_context | null = null;
+    let live = false; // a usable context with a built program is attached
+    let near = false; // within the load margin of the viewport
+    let mine = false; // this button released the context itself, so it may ask for it back
+    let gone = false; // the effect has been cleaned up
     const uniforms: Record<string, WebGLUniformLocation | null> = {};
-    for (const name of UNIFORMS) uniforms[name] = gl.getUniformLocation(program, name);
-    const buffer = gl.createBuffer();
-    const vao = gl.createVertexArray();
-    gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.bindVertexArray(null);
+
+    const build = (): boolean => {
+      gl = gl ?? (canvas.getContext('webgl2', {
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false,
+        depth: false,
+        stencil: false
+      }) as WebGL2RenderingContext | null);
+      if (!gl || gl.isContextLost()) return false;
+      loseExt = loseExt ?? gl.getExtension('WEBGL_lose_context');
+      program = link(gl);
+      if (!program) return false;
+      for (const name of UNIFORMS) uniforms[name] = gl.getUniformLocation(program, name);
+      buffer = gl.createBuffer();
+      vao = gl.createVertexArray();
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.bindVertexArray(null);
+      return true;
+    };
 
     const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -364,6 +388,7 @@ const SpecularButton = ({
     };
 
     const draw = (s: Settings) => {
+      if (!live || !gl || !program) return;
       const { width, height } = view;
       const scaleX = canvas.width / (width + PAD * 2);
       const scaleY = canvas.height / (height + PAD * 2);
@@ -393,7 +418,7 @@ const SpecularButton = ({
 
     const frame = (now: number) => {
       raf = 0;
-      if (!visible) return;
+      if (!visible || !live) return;
       const s = settingsRef.current;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
@@ -422,7 +447,49 @@ const SpecularButton = ({
     };
 
     const wake = () => {
-      if (!raf && visible) raf = requestAnimationFrame(frame);
+      if (!raf && visible && live) raf = requestAnimationFrame(frame);
+    };
+
+    const drop = () => {
+      live = false;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      canvas.style.visibility = 'hidden'; // never show the browser's lost-context placeholder
+    };
+
+    const attach = () => {
+      if (gone || live) return;
+      if (gl?.isContextLost()) {
+        if (mine) {
+          mine = false;
+          loseExt?.restoreContext(); // answered by `webglcontextrestored`
+        }
+        return; // lost by the browser: it restores the context itself (we prevented the default)
+      }
+      if (!build()) return;
+      live = true;
+      canvas.style.visibility = '';
+      last = 0;
+      if (state.ready) draw(settingsRef.current);
+      wake();
+    };
+
+    const release = () => {
+      if (!live) return;
+      drop();
+      mine = true;
+      loseExt?.loseContext();
+    };
+
+    const onContextLost = (event: Event) => {
+      event.preventDefault(); // allows the browser (or `attach`) to restore it later
+      drop();
+    };
+
+    const onContextRestored = () => {
+      if (gone) return;
+      if (!near) return; // restored while off-screen: wait until it is needed again
+      attach();
     };
 
     const measure = (entry?: ResizeObserverEntry) => {
@@ -472,6 +539,18 @@ const SpecularButton = ({
       }
     });
     intersection.observe(button);
+    // LOCAL (4): hold a GPU context only while the button is near the viewport.
+    const reach = new IntersectionObserver(
+      entries => {
+        near = entries.some(entry => entry.isIntersecting);
+        if (near) attach();
+        else release();
+      },
+      { rootMargin: '320px 0px' }
+    );
+    reach.observe(button);
+    canvas.addEventListener('webglcontextlost', onContextLost);
+    canvas.addEventListener('webglcontextrestored', onContextRestored);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerup', onPointerEnd, { passive: true });
     window.addEventListener('pointercancel', onPointerEnd, { passive: true });
@@ -483,17 +562,24 @@ const SpecularButton = ({
     return () => {
       cancelAnimationFrame(raf);
       wakeRef.current = null;
+      gone = true;
       resizeObserver.disconnect();
       intersection.disconnect();
+      reach.disconnect();
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerEnd);
       window.removeEventListener('pointercancel', onPointerEnd);
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       button.removeEventListener('pointerdown', onPointerDown);
-      gl.deleteBuffer(buffer);
-      gl.deleteVertexArray(vao);
-      gl.deleteProgram(program);
-      if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
+      if (gl && live) {
+        gl.deleteBuffer(buffer);
+        gl.deleteVertexArray(vao);
+        gl.deleteProgram(program);
+      }
+      live = false;
+      if (!canvas.isConnected) loseExt?.loseContext();
     };
   }, []);
 
